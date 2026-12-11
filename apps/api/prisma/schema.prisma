@@ -1,0 +1,383 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  SHOPPER
+  OPERATOR
+  ADMIN
+}
+
+enum ShopperVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum VehicleType {
+  WALK
+  BICYCLE
+  SCOOTER
+  CAR
+}
+
+enum ProductUnit {
+  PIECE
+  KG
+  LITER
+}
+
+enum SubstitutionPolicy {
+  ASK_ME
+  BEST_MATCH
+  REMOVE_ITEM
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  CARD_ON_DELIVERY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum OrderStatus {
+  CREATED
+  SEARCHING_SHOPPER
+  ASSIGNED
+  AT_STORE
+  PICKING
+  CHECKOUT_CONFIRMED
+  ON_THE_WAY
+  DELIVERED
+  CANCELLED
+  DISPUTED
+}
+
+enum OrderItemStatus {
+  PENDING
+  FOUND
+  SUBSTITUTION_PROPOSED
+  SUBSTITUTED
+  NOT_FOUND
+}
+
+enum LedgerEntryType {
+  SHOPPER_EARNING
+  PLATFORM_COMMISSION
+  PAYOUT
+  ADJUSTMENT
+}
+
+enum Locale {
+  uz
+  ru
+}
+
+model User {
+  id              String   @id @default(uuid())
+  phone           String   @unique
+  fullName        String?
+  role            UserRole @default(CUSTOMER)
+  preferredLocale Locale   @default(uz)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  refreshTokens  RefreshToken[]
+  shopperProfile ShopperProfile?
+  addresses      Address[]
+  customerOrders Order[]        @relation("CustomerOrders")
+  shopperOrders  Order[]        @relation("ShopperOrders")
+  messages       OrderMessage[]
+
+  @@index([phone])
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model OtpCode {
+  id         String    @id @default(uuid())
+  phone      String
+  codeHash   String
+  expiresAt  DateTime
+  consumedAt DateTime?
+  attempts   Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+  @@index([phone, expiresAt])
+}
+
+model ShopperProfile {
+  id                   String                    @id @default(uuid())
+  userId               String                    @unique
+  status               ShopperVerificationStatus @default(PENDING)
+  isOnline             Boolean                   @default(false)
+  vehicleType          VehicleType               @default(WALK)
+  idDocumentUrl        String?
+  selfieUrl            String?
+  verificationNote     String?
+  ratingAvg            Float                     @default(0)
+  ratingCount          Int                       @default(0)
+  completedOrdersCount Int                       @default(0)
+  balance              Int                       @default(0)
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ledgerTransactions LedgerTransaction[]
+
+  @@index([status, isOnline])
+}
+
+model Address {
+  id          String   @id @default(uuid())
+  userId      String
+  label       String
+  addressText String
+  lat         Float
+  lng         Float
+  entrance    String?
+  floor       String?
+  apartment   String?
+  comment     String?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model StoreChain {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  logoUrl     String?
+  accentColor String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  branches StoreBranch[]
+}
+
+model StoreBranch {
+  id           String   @id @default(uuid())
+  chainId      String
+  name         String
+  addressText  String
+  lat          Float
+  lng          Float
+  workingHours String   @default("08:00 - 23:00")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  chain         StoreChain     @relation(fields: [chainId], references: [id], onDelete: Cascade)
+  storeProducts StoreProduct[]
+  orders        Order[]
+
+  @@index([chainId])
+  @@index([isActive])
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  nameUz    String
+  nameRu    String
+  slug      String   @unique
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id            String      @id @default(uuid())
+  categoryId    String
+  nameUz        String
+  nameRu        String
+  descriptionUz String?
+  descriptionRu String?
+  unit          ProductUnit @default(PIECE)
+  imageUrl      String?
+  sku           String?     @unique
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  category       Category       @relation(fields: [categoryId], references: [id])
+  storeOfferings StoreProduct[]
+  orderItems     OrderItem[]
+
+  @@index([categoryId])
+  @@index([isActive])
+}
+
+model StoreProduct {
+  id             String   @id @default(uuid())
+  branchId       String
+  productId      String
+  estimatedPrice Int
+  inStock        Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  branch     StoreBranch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@unique([branchId, productId])
+  @@index([branchId, inStock])
+  @@index([productId])
+}
+
+model Order {
+  id                    String             @id @default(uuid())
+  orderNumber           String             @unique
+  status                OrderStatus        @default(SEARCHING_SHOPPER)
+  customerId            String
+  shopperId             String?
+  storeBranchId         String
+  addressSnapshot       Json
+  addressText           String
+  distanceKm            Float
+  substitutionPolicy    SubstitutionPolicy @default(ASK_ME)
+  paymentMethod         PaymentMethod      @default(CASH_ON_DELIVERY)
+  paymentStatus         PaymentStatus      @default(PENDING)
+  scheduledSlot         String?
+  deliveryPin           String
+  estimatedItemsTotal   Int
+  actualItemsTotal      Int?
+  serviceFee            Int
+  deliveryFee           Int
+  estimatedTotal        Int
+  finalTotal            Int?
+  shopperEarning        Int
+  platformCommission    Int
+  priceVariancePercent  Float?
+  requiresPriceApproval Boolean            @default(false)
+  receiptImageUrl       String?
+  cancelReason          String?
+  customerRating        Int?
+  customerReview        String?
+  assignedAt            DateTime?
+  checkoutAt            DateTime?
+  deliveredAt           DateTime?
+  cancelledAt           DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  customer           User                @relation("CustomerOrders", fields: [customerId], references: [id])
+  shopper            User?               @relation("ShopperOrders", fields: [shopperId], references: [id])
+  branch             StoreBranch         @relation(fields: [storeBranchId], references: [id])
+  items              OrderItem[]
+  messages           OrderMessage[]
+  ledgerTransactions LedgerTransaction[]
+
+  @@index([orderNumber])
+  @@index([status])
+  @@index([customerId])
+  @@index([shopperId])
+  @@index([storeBranchId])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id                  String             @id @default(uuid())
+  orderId             String
+  productId           String?
+  storeProductId      String?
+  nameSnapshot        String
+  customName          String?
+  unit                ProductUnit        @default(PIECE)
+  requestedQty        Float
+  estimatedUnitPrice  Int
+  actualQty           Float?
+  actualUnitPrice     Int?
+  status              OrderItemStatus    @default(PENDING)
+  substitutionPolicy  SubstitutionPolicy @default(ASK_ME)
+  replacementName     String?
+  replacementPrice    Int?
+  replacementImageUrl String?
+  imageUrl            String?
+  note                String?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  storeProduct StoreProduct? @relation(fields: [storeProductId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model OrderMessage {
+  id        String   @id @default(uuid())
+  orderId   String
+  senderId  String
+  message   String
+  imageUrl  String?
+  createdAt DateTime @default(now())
+
+  order  Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sender User  @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model LedgerTransaction {
+  id          String          @id @default(uuid())
+  orderId     String?
+  shopperId   String
+  type        LedgerEntryType
+  amount      Int
+  description String
+  createdAt   DateTime        @default(now())
+
+  order          Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  shopperProfile ShopperProfile @relation(fields: [shopperId], references: [userId], onDelete: Cascade)
+
+  @@index([shopperId, createdAt])
+  @@index([orderId])
+  @@index([type])
+}
+
+model PricingConfig {
+  id                      String   @id @default("default")
+  baseDeliveryFee         Int      @default(12000)
+  perKmFee                Int      @default(2500)
+  freeDeliveryThreshold   Int?
+  serviceFeePercent       Float    @default(5)
+  shopperCommissionPercent Float   @default(15)
+  maxPriceVariancePercent Float    @default(15)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}

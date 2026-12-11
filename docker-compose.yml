@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bozorlik_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bozorlik
+      POSTGRES_PASSWORD: bozorlik_dev_password
+      POSTGRES_DB: bozorlik_go
+    ports:
+      - "5438:5432"
+    volumes:
+      - bozorlik_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bozorlik -d bozorlik_go"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: bozorlik_redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - bozorlik_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bozorlik_pgdata:
+  bozorlik_redisdata:
