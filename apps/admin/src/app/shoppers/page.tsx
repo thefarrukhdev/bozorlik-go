@@ -109,10 +109,10 @@ export default function ShoppersPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
             {t('shoppersTitle')}
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {t('shoppersSubtitle')}
           </p>
         </div>
@@ -149,7 +149,7 @@ export default function ShoppersPage() {
                 'rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
                 active
                   ? 'border-brand-700 bg-brand-700 text-white shadow-xs'
-                  : 'border-surface-border bg-surface-canvas text-slate-600 hover:bg-surface-muted hover:text-slate-900',
+                  : 'border-surface-border bg-surface-canvas text-stone-600 hover:bg-surface-muted hover:text-stone-900',
               )}
             >
               {label}
@@ -161,7 +161,7 @@ export default function ShoppersPage() {
       {/* Shoppers Table */}
       <Card className="overflow-hidden">
         {shoppersQuery.isLoading ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-xs text-slate-400">
+          <div className="flex items-center justify-center gap-2 py-16 text-xs text-stone-400">
             <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
             <span>{t('loading')}</span>
           </div>
@@ -179,7 +179,7 @@ export default function ShoppersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+              <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">{t('shopperNameCol')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('statusCol')}</th>
@@ -210,10 +210,10 @@ export default function ShoppersPage() {
                             title={shopper.isOnline ? 'Online' : 'Offline'}
                           />
                           <div>
-                            <div className="font-bold text-slate-900">
+                            <div className="font-bold text-stone-900">
                               {shopper.user?.fullName || '—'}
                             </div>
-                            <div className="font-mono text-[11px] text-slate-500">
+                            <div className="font-mono text-[11px] text-stone-500">
                               {shopper.user?.phone || shopper.userId}
                             </div>
                           </div>
@@ -224,22 +224,22 @@ export default function ShoppersPage() {
                           {statusMeta.label}
                         </Badge>
                       </td>
-                      <td className="px-3 py-3 text-slate-700">
+                      <td className="px-3 py-3 text-stone-700">
                         {getVehicleLabel(shopper.vehicleType, locale)}
                       </td>
                       <td className="px-3 py-3 tabular-nums">
-                        <span className="inline-flex items-center gap-1 font-bold text-slate-900">
+                        <span className="inline-flex items-center gap-1 font-bold text-stone-900">
                           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
                           {shopper.ratingAvg.toFixed(1)}
                         </span>
-                        <span className="ml-1 text-slate-400">
+                        <span className="ml-1 text-stone-400">
                           ({shopper.ratingCount})
                         </span>
                       </td>
-                      <td className="px-3 py-3 font-semibold text-slate-800 tabular-nums">
+                      <td className="px-3 py-3 font-semibold text-stone-800 tabular-nums">
                         {shopper.completedOrdersCount}
                       </td>
-                      <td className="px-3 py-3 font-bold text-slate-900 tabular-nums">
+                      <td className="px-3 py-3 font-bold text-stone-900 tabular-nums">
                         {formatUzs(shopper.balance, locale)}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -348,10 +348,10 @@ export default function ShoppersPage() {
             <Card padding="md" className="space-y-3 bg-surface-canvas/50">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <div className="text-base font-extrabold text-slate-900">
+                  <div className="text-base font-extrabold text-stone-900">
                     {selectedShopper.user?.fullName || '—'}
                   </div>
-                  <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-slate-500">
+                  <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-stone-500">
                     <Phone className="h-3.5 w-3.5" />
                     <span>
                       {selectedShopper.user?.phone || selectedShopper.userId}
@@ -367,27 +367,27 @@ export default function ShoppersPage() {
 
               <div className="grid grid-cols-2 gap-2.5 border-t border-surface-border pt-3 text-xs sm:grid-cols-4">
                 <div className="rounded-xl border border-surface-border bg-white p-2.5">
-                  <div className="text-slate-500">{t('vehicleCol')}</div>
-                  <div className="mt-0.5 font-bold text-slate-900">
+                  <div className="text-stone-500">{t('vehicleCol')}</div>
+                  <div className="mt-0.5 font-bold text-stone-900">
                     {getVehicleLabel(selectedShopper.vehicleType, locale)}
                   </div>
                 </div>
                 <div className="rounded-xl border border-surface-border bg-white p-2.5">
-                  <div className="text-slate-500">{t('ratingCol')}</div>
-                  <div className="mt-0.5 font-bold text-slate-900 tabular-nums">
+                  <div className="text-stone-500">{t('ratingCol')}</div>
+                  <div className="mt-0.5 font-bold text-stone-900 tabular-nums">
                     ★ {selectedShopper.ratingAvg.toFixed(1)} (
                     {selectedShopper.ratingCount})
                   </div>
                 </div>
                 <div className="rounded-xl border border-surface-border bg-white p-2.5">
-                  <div className="text-slate-500">{t('ordersCountCol')}</div>
-                  <div className="mt-0.5 font-bold text-slate-900 tabular-nums">
+                  <div className="text-stone-500">{t('ordersCountCol')}</div>
+                  <div className="mt-0.5 font-bold text-stone-900 tabular-nums">
                     {selectedShopper.completedOrdersCount}
                   </div>
                 </div>
                 <div className="rounded-xl border border-surface-border bg-white p-2.5">
-                  <div className="text-slate-500">{t('balanceCol')}</div>
-                  <div className="mt-0.5 font-bold text-slate-900 tabular-nums">
+                  <div className="text-stone-500">{t('balanceCol')}</div>
+                  <div className="mt-0.5 font-bold text-stone-900 tabular-nums">
                     {formatUzs(selectedShopper.balance, locale)}
                   </div>
                 </div>
@@ -398,7 +398,7 @@ export default function ShoppersPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Card className="overflow-hidden">
                 <CardHeader className="bg-surface-canvas py-2.5">
-                  <CardTitle className="text-xs font-bold text-slate-700">
+                  <CardTitle className="text-xs font-bold text-stone-700">
                     {t('idDocumentLabel')}
                   </CardTitle>
                   {selectedShopper.idDocumentUrl ? (
@@ -414,7 +414,7 @@ export default function ShoppersPage() {
                     enableLightbox
                     className="h-52 w-full bg-surface-muted"
                     fallback={
-                      <div className="flex h-52 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-surface-border bg-surface-canvas p-4 text-slate-400">
+                      <div className="flex h-52 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-surface-border bg-surface-canvas p-4 text-stone-400">
                         <FileImage className="h-5 w-5" />
                         <span className="text-xs font-medium">
                           {t('noDocumentUploaded')}
@@ -427,7 +427,7 @@ export default function ShoppersPage() {
 
               <Card className="overflow-hidden">
                 <CardHeader className="bg-surface-canvas py-2.5">
-                  <CardTitle className="text-xs font-bold text-slate-700">
+                  <CardTitle className="text-xs font-bold text-stone-700">
                     {t('selfieLabel')}
                   </CardTitle>
                   {selectedShopper.selfieUrl ? (
@@ -443,7 +443,7 @@ export default function ShoppersPage() {
                     enableLightbox
                     className="h-52 w-full bg-surface-muted"
                     fallback={
-                      <div className="flex h-52 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-surface-border bg-surface-canvas p-4 text-slate-400">
+                      <div className="flex h-52 w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-surface-border bg-surface-canvas p-4 text-stone-400">
                         <FileImage className="h-5 w-5" />
                         <span className="text-xs font-medium">
                           {t('noDocumentUploaded')}

@@ -54,7 +54,7 @@ export function CartSwitchBranchModal() {
         </div>
       }
     >
-      <p className="text-sm leading-relaxed text-slate-600">{message}</p>
+      <p className="text-sm leading-relaxed text-stone-600">{message}</p>
     </Modal>
   );
 }

@@ -104,7 +104,7 @@ export function CheckoutCard({ order, onCheckedOut }: CheckoutCardProps) {
           className={cn(
             'flex h-10 w-10 items-center justify-center rounded-2xl',
             isLocked
-              ? 'bg-surface-muted text-slate-500'
+              ? 'bg-surface-muted text-stone-500'
               : 'bg-brand-50 text-brand-700',
           )}
         >
@@ -115,18 +115,18 @@ export function CheckoutCard({ order, onCheckedOut }: CheckoutCardProps) {
           )}
         </div>
         <div>
-          <h3 className="text-base font-extrabold text-slate-900">
+          <h3 className="text-base font-extrabold text-stone-900">
             {t('checkoutSectionTitle')}
           </h3>
-          <p className="text-xs font-medium text-slate-500 tabular-nums">
+          <p className="text-xs font-medium text-stone-500 tabular-nums">
             {t('pickedSumLabel')}: {formatUzs(pickedItemsSum, locale)}
           </p>
         </div>
       </div>
 
       {isLocked ? (
-        <div className="mt-4 rounded-2xl border border-surface-border bg-surface-canvas p-3.5 text-xs leading-relaxed text-slate-600">
-          <p className="font-bold text-slate-800">
+        <div className="mt-4 rounded-2xl border border-surface-border bg-surface-canvas p-3.5 text-xs leading-relaxed text-stone-600">
+          <p className="font-bold text-stone-800">
             {unresolvedCount} {t('remainingItemsCount')}
           </p>
           <p className="mt-1">{t('checkoutLockedNotice')}</p>
@@ -135,15 +135,15 @@ export function CheckoutCard({ order, onCheckedOut }: CheckoutCardProps) {
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div className="grid grid-cols-2 gap-2.5 rounded-2xl border border-surface-border bg-surface-canvas p-3 text-xs">
             <div>
-              <p className="font-medium text-slate-500">
+              <p className="font-medium text-stone-500">
                 {t('estimatedSumLabel')}
               </p>
-              <p className="mt-0.5 font-extrabold text-slate-900 tabular-nums">
+              <p className="mt-0.5 font-extrabold text-stone-900 tabular-nums">
                 {formatUzs(order.estimatedItemsTotal, locale)}
               </p>
             </div>
             <div>
-              <p className="font-medium text-slate-500">{t('pickedSumLabel')}</p>
+              <p className="font-medium text-stone-500">{t('pickedSumLabel')}</p>
               <p className="mt-0.5 font-extrabold text-brand-700 tabular-nums">
                 {formatUzs(pickedItemsSum, locale)}
               </p>
@@ -151,7 +151,7 @@ export function CheckoutCard({ order, onCheckedOut }: CheckoutCardProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               {t('receiptPhotoLabel')}
             </label>
             <FileUploadButton
@@ -181,7 +181,7 @@ export function CheckoutCard({ order, onCheckedOut }: CheckoutCardProps) {
               'rounded-2xl border p-3.5',
               isHighVariance
                 ? 'border-amber-300 bg-amber-50 text-amber-950'
-                : 'border-surface-border bg-surface-canvas text-slate-700',
+                : 'border-surface-border bg-surface-canvas text-stone-700',
             )}
           >
             <div className="flex items-center justify-between text-xs font-bold">

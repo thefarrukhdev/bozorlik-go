@@ -17,10 +17,10 @@ function createPinIcon(): L.DivIcon {
     iconAnchor: [19, 44],
     html: `
       <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
-        <div style="width:36px;height:36px;border-radius:9999px;background:#059669;border:3px solid #ffffff;box-shadow:0 8px 18px rgba(5,150,105,0.45);display:flex;align-items:center;justify-content:center;">
+        <div style="width:36px;height:36px;border-radius:9999px;background:#D23A1E;border:3px solid #ffffff;box-shadow:0 2px 6px rgba(11,12,15,0.35);display:flex;align-items:center;justify-content:center;">
           <div style="width:10px;height:10px;border-radius:9999px;background:#ffffff;"></div>
         </div>
-        <div style="width:3px;height:10px;background:#059669;border-bottom-left-radius:4px;border-bottom-right-radius:4px;margin-top:-2px;"></div>
+        <div style="width:3px;height:10px;background:#D23A1E;border-bottom-left-radius:4px;border-bottom-right-radius:4px;margin-top:-2px;"></div>
       </div>
     `,
   });
@@ -110,7 +110,7 @@ export default function AddressMapPicker({
   return (
     <div
       ref={containerRef}
-      className="h-64 w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:h-72"
+      className="h-64 w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 sm:h-72"
     />
   );
 }

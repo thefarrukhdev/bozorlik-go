@@ -117,19 +117,18 @@ function DispatchContent() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
               {t('dispatchTitle')}
             </h1>
             <Badge
               variant={isConnected ? 'success' : 'warning'}
               size="md"
               dot
-              pulse={isConnected}
             >
               {isConnected ? t('socketLive') : t('socketReconnecting')}
             </Badge>
           </div>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {t('dispatchSubtitle')}
           </p>
         </div>
@@ -166,7 +165,7 @@ function DispatchContent() {
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-slate-400 hover:bg-surface-muted hover:text-slate-700 cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-stone-400 hover:bg-surface-muted hover:text-stone-700 cursor-pointer"
               aria-label={t('close')}
             >
               <X className="h-3.5 w-3.5" />
@@ -192,7 +191,7 @@ function DispatchContent() {
                   'rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
                   active
                     ? 'border-brand-700 bg-brand-700 text-white shadow-xs'
-                    : 'border-surface-border bg-surface-canvas text-slate-600 hover:bg-surface-muted hover:text-slate-900',
+                    : 'border-surface-border bg-surface-canvas text-stone-600 hover:bg-surface-muted hover:text-stone-900',
                 )}
               >
                 {label}
@@ -205,7 +204,7 @@ function DispatchContent() {
       {/* Orders Table */}
       <Card className="overflow-hidden">
         {ordersQuery.isLoading ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-slate-500">
+          <div className="flex items-center justify-center gap-2 py-16 text-stone-500">
             <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
             <span className="text-sm font-medium">{t('loading')}</span>
           </div>
@@ -223,7 +222,7 @@ function DispatchContent() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+              <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">{t('orderNumber')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('branchCol')}</th>
@@ -250,18 +249,18 @@ function DispatchContent() {
                       }`}
                     >
                       <td className="px-4 py-3 align-top">
-                        <div className="font-mono font-extrabold text-slate-900">
+                        <div className="font-mono font-extrabold text-stone-900">
                           #{order.orderNumber}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                        <div className="mt-0.5 text-[11px] text-stone-500 tabular-nums">
                           {order.itemsCount} items · {order.distanceKm} km
                         </div>
                       </td>
                       <td className="px-3 py-3 align-top">
-                        <div className="font-semibold text-slate-800">
+                        <div className="font-semibold text-stone-800">
                           {order.chainName} — {order.branchName}
                         </div>
-                        <div className="mt-0.5 max-w-[280px] truncate text-[11px] text-slate-500">
+                        <div className="mt-0.5 max-w-[280px] truncate text-[11px] text-stone-500">
                           {order.addressText}
                         </div>
                       </td>
@@ -269,7 +268,7 @@ function DispatchContent() {
                         <div className="flex flex-col items-start gap-1.5">
                           <OrderStatusBadge status={order.status} locale={locale} />
                           {isStale ? (
-                            <Badge variant="danger" dot pulse>
+                            <Badge variant="danger" dot>
                               <AlertTriangle className="h-3 w-3" />
                               <span>
                                 {t('staleBadge')} ({waitMin} {t('minutesAgo')})
@@ -281,21 +280,21 @@ function DispatchContent() {
                       <td className="px-3 py-3 align-top">
                         {order.shopperId ? (
                           <Badge variant="brand" className="font-mono">
-                            {order.shopperId.slice(0, 8)}…
+                            {order.shopperName ?? `${order.shopperId.slice(0, 8)}…`}
                           </Badge>
                         ) : (
                           <Badge variant="warning">{t('unassigned')}</Badge>
                         )}
                       </td>
-                      <td className="px-3 py-3 align-top tabular-nums">
-                        <div className="font-bold text-slate-900">
+                      <td className="num whitespace-nowrap px-3 py-3 align-top">
+                        <div className="font-semibold text-stone-900">
                           {formatUzs(order.finalTotal ?? order.estimatedTotal, locale)}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-stone-500">
                           Fee: {formatUzs(order.shopperEarning, locale)}
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-3 py-3 align-top text-slate-500 tabular-nums">
+                      <td className="whitespace-nowrap px-3 py-3 align-top text-stone-500 tabular-nums">
                         {formatDateTime(order.createdAt, locale)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right align-top">
@@ -314,7 +313,7 @@ function DispatchContent() {
                           <Link
                             href={`/dispatch/${order.id}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-brand-50 hover:text-brand-700"
+                            className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-brand-50 hover:text-brand-700"
                             title={t('openFullPage')}
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -334,13 +333,13 @@ function DispatchContent() {
       {selectedOrderId ? (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-stone-950/50"
             onClick={() => setSelectedOrderId(null)}
           />
           <div className="relative z-10 h-full w-full max-w-4xl overflow-y-auto border-l border-surface-border bg-surface-canvas shadow-2xl">
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-surface-border bg-white/95 px-5 py-3 backdrop-blur-md">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-surface-border bg-surface-canvas px-5 py-3">
               <div className="flex items-center gap-3">
-                <h2 className="text-sm font-bold text-slate-900">
+                <h2 className="text-sm font-bold text-stone-900">
                   {t('inspectOrder')}
                 </h2>
                 <Link
@@ -375,7 +374,7 @@ export default function DispatchPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center justify-center gap-2 py-16 text-slate-500">
+        <div className="flex items-center justify-center gap-2 py-16 text-stone-500">
           <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
         </div>
       }

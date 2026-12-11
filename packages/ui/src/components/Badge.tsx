@@ -13,35 +13,34 @@ export type BadgeVariant =
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
   size?: 'sm' | 'md';
+  /** Leading square marker. Static: state is conveyed by colour, never by motion. */
   dot?: boolean;
-  pulse?: boolean;
 }
 
 const BADGE_STYLES: Record<BadgeVariant, string> = {
-  neutral: 'bg-stone-100 text-slate-700 ring-stone-200/80',
-  brand: 'bg-brand-50 text-brand-700 ring-brand-200/80',
-  accent: 'bg-accent-50 text-accent-600 ring-accent-100',
-  info: 'bg-sky-50 text-sky-700 ring-sky-200/80',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-200/80',
-  success: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
-  danger: 'bg-rose-50 text-rose-700 ring-rose-200/80',
+  neutral: 'border-surface-border bg-surface-muted text-brand-600',
+  brand: 'border-brand-700 bg-brand-700 text-surface-canvas',
+  accent: 'border-accent-500/40 bg-accent-50 text-accent-600',
+  info: 'border-sky-700/25 bg-sky-50 text-sky-800',
+  warning: 'border-amber-700/30 bg-amber-50 text-amber-900',
+  success: 'border-emerald-700/30 bg-emerald-50 text-emerald-800',
+  danger: 'border-rose-700/30 bg-rose-50 text-rose-800',
 };
 
 const DOT_COLORS: Record<BadgeVariant, string> = {
-  neutral: 'bg-slate-400',
-  brand: 'bg-brand-600',
+  neutral: 'bg-brand-500',
+  brand: 'bg-surface-canvas',
   accent: 'bg-accent-500',
-  info: 'bg-sky-500',
-  warning: 'bg-amber-500',
-  success: 'bg-emerald-500',
-  danger: 'bg-rose-500',
+  info: 'bg-sky-600',
+  warning: 'bg-amber-600',
+  success: 'bg-emerald-600',
+  danger: 'bg-rose-600',
 };
 
 export function Badge({
   variant = 'neutral',
   size = 'sm',
   dot = false,
-  pulse = false,
   className,
   children,
   ...props
@@ -49,8 +48,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full font-semibold ring-1 ring-inset whitespace-nowrap',
-        size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-3 py-1 text-xs',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border font-mono font-medium uppercase tracking-wide',
+        size === 'sm' ? 'px-1.5 py-0.5 text-[11px]' : 'px-2 py-1 text-xs',
         BADGE_STYLES[variant],
         className,
       )}
@@ -58,11 +57,8 @@ export function Badge({
     >
       {dot ? (
         <span
-          className={cn(
-            'h-1.5 w-1.5 rounded-full shrink-0',
-            DOT_COLORS[variant],
-            pulse && 'animate-pulse',
-          )}
+          aria-hidden="true"
+          className={cn('h-1.5 w-1.5 shrink-0', DOT_COLORS[variant])}
         />
       ) : null}
       {children}

@@ -23,9 +23,9 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-surface-border bg-surface-card shadow-card',
+        'rounded-xl border border-surface-border bg-surface-card',
         interactive &&
-          'transition-all duration-150 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-elevated',
+          'transition-colors duration-100 hover:border-brand-700',
         PADDING_MAP[padding],
         className,
       )}
@@ -57,7 +57,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('text-base font-bold text-slate-900', className)}
+      className={cn('text-base font-semibold tracking-tight text-brand-700', className)}
       {...props}
     />
   );

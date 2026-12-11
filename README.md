@@ -39,7 +39,19 @@ pnpm dev
 pnpm typecheck
 pnpm test
 pnpm build
+
+# Oltin yo'l (ishlab turgan API ga qarshi, 18 qadam):
+# buyurtma → shopper qabul → yig'ish/almashtirish → chek → PIN bilan topshirish → admin
+node scripts/golden-path.mjs
 ```
+
+## Dizayn tizimi
+
+«Chek» estetikasi: qog'oz (`#F6F5F1`) + siyoh (`#0B0C0F`) + bitta aksent (anor, `#D23A1E`).
+Tokenlar `packages/ui/tailwind.preset.js` da: `brand` = siyoh shkalasi, `accent` = anor, `surface` = qog'oz.
+Shriftlar: Onest (interfeys), JetBrains Mono (narx, raqam, yorliqlar), Cormorant Garamond (kam joyda aksent).
+Qoidalar: 1px chegara, kichik radius, soyasiz; gradient, blur, pulse animatsiya va stok foto yo'q.
+Mahsulotda haqiqiy rasm bo'lmasa, neytral tipografik tile ko'rsatiladi.
 
 ## Demo Kirish Raqamlari (`dev` muhitda OTP kod ekranda ko‘rsatiladi)
 

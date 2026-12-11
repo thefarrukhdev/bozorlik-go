@@ -38,7 +38,7 @@ export function Navbar() {
   const activeOrdersCount = orders.filter((o) => isOrderActive(o.status)).length;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-surface-border bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-surface-border bg-surface-canvas">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <Link
@@ -58,16 +58,16 @@ export function Navbar() {
               <MapPin className="h-3.5 w-3.5" />
             </span>
             <div className="min-w-0 flex-1">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-400">
                 {t.nav.deliverTo}
               </span>
-              <span className="block truncate text-xs font-semibold text-slate-800">
+              <span className="block truncate text-xs font-semibold text-stone-800">
                 {hasCustomAddress
                   ? `${selectedAddress.label}: ${selectedAddress.addressText}`
                   : t.nav.selectAddress}
               </span>
             </div>
-            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-stone-400" />
           </button>
         </div>
 
@@ -80,7 +80,7 @@ export function Navbar() {
               'relative inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition',
               pathname?.startsWith('/orders')
                 ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200/80'
-                : 'text-slate-700 hover:bg-surface-muted',
+                : 'text-stone-700 hover:bg-surface-muted',
             )}
           >
             <ClipboardList className="h-4 w-4" />
@@ -109,7 +109,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setMenuOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-xl border border-surface-border bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 cursor-pointer"
+                className="flex items-center gap-2 rounded-xl border border-surface-border bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800 shadow-sm transition hover:border-brand-300 cursor-pointer"
               >
                 <div className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-100 text-brand-700">
                   <User className="h-3.5 w-3.5" />
@@ -117,7 +117,7 @@ export function Navbar() {
                 <span className="hidden max-w-[110px] truncate sm:inline">
                   {user.fullName || user.phone}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown className="h-3.5 w-3.5 text-stone-400" />
               </button>
 
               {menuOpen && (
@@ -128,15 +128,15 @@ export function Navbar() {
                   />
                   <div className="absolute right-0 z-40 mt-2 w-56 rounded-2xl border border-surface-border bg-white p-2 shadow-elevated">
                     <div className="border-b border-surface-border px-3 py-2">
-                      <p className="truncate text-xs font-bold text-slate-900">
+                      <p className="truncate text-xs font-bold text-stone-900">
                         {user.fullName || t.nav.profile}
                       </p>
-                      <p className="text-[11px] text-slate-500">{user.phone}</p>
+                      <p className="text-[11px] text-stone-500">{user.phone}</p>
                     </div>
                     <Link
                       href="/orders"
                       onClick={() => setMenuOpen(false)}
-                      className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-surface-canvas"
+                      className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-surface-canvas"
                     >
                       <ClipboardList className="h-4 w-4 text-brand-600" />
                       {t.nav.myOrders}
@@ -147,7 +147,7 @@ export function Navbar() {
                         setMenuOpen(false);
                         openAddressModal();
                       }}
-                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-surface-canvas cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-stone-700 transition hover:bg-surface-canvas cursor-pointer"
                     >
                       <MapPin className="h-4 w-4 text-brand-600" />
                       {t.address.modalTitle}

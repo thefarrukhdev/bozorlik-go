@@ -16,7 +16,6 @@ import {
   Power,
   RefreshCw,
   ShoppingBag,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import {
@@ -175,7 +174,7 @@ export default function OrdersFeedPage() {
       <div className="space-y-4">
         {/* Prominent Online / Offline Shift Card */}
         {profile.isOnline ? (
-          <div className="rounded-3xl border border-brand-800 bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 p-4 text-white shadow-elevated">
+          <div className="rounded-3xl border border-brand-800 bg-brand-700 p-4 text-white shadow-elevated">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
@@ -187,7 +186,7 @@ export default function OrdersFeedPage() {
                     {t('shiftCardOnlineTitle')}
                   </h2>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-emerald-100">
+                <p className="mt-1 text-xs leading-relaxed text-stone-300">
                   {t('shiftCardOnlineSub')}
                 </p>
               </div>
@@ -210,12 +209,12 @@ export default function OrdersFeedPage() {
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-slate-300" />
-                  <h2 className="text-base font-extrabold tracking-tight text-slate-900">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-stone-300" />
+                  <h2 className="text-base font-extrabold tracking-tight text-stone-900">
                     {t('shiftCardOfflineTitle')}
                   </h2>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                <p className="mt-1 text-xs leading-relaxed text-stone-500">
                   {t('shiftCardOfflineSub')}
                 </p>
               </div>
@@ -242,8 +241,8 @@ export default function OrdersFeedPage() {
             className="block rounded-3xl border border-brand-800 bg-brand-900 p-4 text-white shadow-elevated transition hover:bg-brand-800 active:scale-[0.99]"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-300">
+                <Navigation className="h-3.5 w-3.5" />
                 {t('activeOrderBannerTitle')}
               </span>
               <OrderStatusBadge status={activeOrder.status} locale={locale} />
@@ -254,7 +253,7 @@ export default function OrdersFeedPage() {
                 <p className="truncate text-sm font-extrabold">
                   {activeOrder.chainName} — {activeOrder.branchName}
                 </p>
-                <p className="truncate text-xs text-emerald-100/80">
+                <p className="truncate text-xs text-stone-300">
                   #{activeOrder.orderNumber} • {activeOrder.itemsCount}{' '}
                   {t('itemsUnitShort')}
                 </p>
@@ -270,7 +269,7 @@ export default function OrdersFeedPage() {
         {/* Section Header */}
         <div className="flex items-center justify-between pt-1">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-stone-700">
               {t('availableOrdersTitle')}
             </h3>
             <Badge variant="brand" size="md" className="tabular-nums">
@@ -335,14 +334,14 @@ export default function OrdersFeedPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-lg bg-slate-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
+                        <span className="rounded-lg bg-stone-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white">
                           {order.chainName}
                         </span>
-                        <span className="font-mono text-[11px] font-semibold text-slate-400">
+                        <span className="font-mono text-[11px] font-semibold text-stone-400">
                           #{order.orderNumber}
                         </span>
                       </div>
-                      <p className="mt-0.5 truncate text-sm font-extrabold text-slate-900">
+                      <p className="mt-0.5 truncate text-sm font-extrabold text-stone-900">
                         {order.branchName}
                       </p>
                     </div>
@@ -350,7 +349,7 @@ export default function OrdersFeedPage() {
 
                   {/* Deep Emerald Earning Badge */}
                   <div className="shrink-0 rounded-2xl bg-brand-700 px-3 py-1.5 text-right text-white shadow-sm ring-1 ring-brand-800/30">
-                    <span className="block text-[9px] font-bold uppercase tracking-wider text-emerald-200">
+                    <span className="block text-[9px] font-bold uppercase tracking-wider text-stone-300">
                       {t('yourEarning')}
                     </span>
                     <span className="block text-sm font-black tabular-nums">
@@ -366,7 +365,7 @@ export default function OrdersFeedPage() {
                     <span>{order.distanceKm} km</span>
                   </Badge>
                   <Badge variant="neutral" size="md" className="tabular-nums">
-                    <Package className="h-3.5 w-3.5 text-slate-500" />
+                    <Package className="h-3.5 w-3.5 text-stone-500" />
                     <span>
                       {order.itemsCount} {t('itemsUnitShort')}
                     </span>
@@ -381,7 +380,7 @@ export default function OrdersFeedPage() {
                       {paymentMethodLabel(order.paymentMethod)}
                     </span>
                   </Badge>
-                  <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400">
+                  <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-stone-400">
                     <Clock className="h-3 w-3" />
                     {formatRelativeAge(order.createdAt, locale)}
                   </span>
@@ -389,7 +388,7 @@ export default function OrdersFeedPage() {
 
                 {/* Delivery Destination + Estimated Items Subtotal */}
                 <div className="mt-3 rounded-2xl border border-surface-border bg-surface-canvas p-3 space-y-2">
-                  <div className="flex items-start gap-2 text-xs text-slate-700">
+                  <div className="flex items-start gap-2 text-xs text-stone-700">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
                     <span className="flex-1 font-semibold leading-snug">
                       {order.addressText}
@@ -397,10 +396,10 @@ export default function OrdersFeedPage() {
                   </div>
 
                   <div className="flex items-center justify-between border-t border-surface-border pt-2 text-xs">
-                    <span className="font-medium text-slate-500">
+                    <span className="font-medium text-stone-500">
                       {t('estItemsSubtotal')}
                     </span>
-                    <span className="font-extrabold text-slate-900 tabular-nums">
+                    <span className="font-extrabold text-stone-900 tabular-nums">
                       {formatUzs(order.estimatedItemsTotal, locale)}
                     </span>
                   </div>

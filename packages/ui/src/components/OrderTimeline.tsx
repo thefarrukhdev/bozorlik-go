@@ -84,7 +84,7 @@ export function OrderTimeline({
                       'bg-accent-500 text-white ring-4 ring-accent-100',
                     !completed &&
                       !current &&
-                      'bg-stone-200 text-slate-500',
+                      'bg-stone-200 text-stone-500',
                   )}
                 >
                   {completed ? <Check className="h-3.5 w-3.5" /> : idx + 1}
@@ -105,10 +105,10 @@ export function OrderTimeline({
                   className={cn(
                     'text-[11px] leading-tight',
                     current
-                      ? 'font-bold text-slate-900'
+                      ? 'font-bold text-stone-900'
                       : completed
                         ? 'font-medium text-brand-700'
-                        : 'text-slate-400',
+                        : 'text-stone-400',
                   )}
                 >
                   {label}

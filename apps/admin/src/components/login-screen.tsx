@@ -17,8 +17,7 @@ export function LoginScreen() {
   const { completeLogin, roleDenied, clearRoleDenied } = useAuth();
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#062818] px-4 py-10">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.22),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(249,115,22,0.12),transparent_45%)]" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-brand-700 px-4 py-10">
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center">
         <OtpLoginCard
@@ -45,8 +44,8 @@ export function LoginScreen() {
           }}
         />
 
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-brand-800/60 px-3.5 py-1.5 text-xs font-medium text-emerald-100/80 backdrop-blur-sm">
-          <ShieldCheck className="h-3.5 w-3.5 text-brand-500" />
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-brand-800/60 px-3.5 py-1.5 text-xs font-medium text-stone-300">
+          <ShieldCheck className="h-3.5 w-3.5 text-stone-400" />
           <span>{t('brandSub')}</span>
         </div>
       </div>

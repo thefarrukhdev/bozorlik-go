@@ -38,7 +38,7 @@ export function LocaleSwitcher({
               size === 'sm' ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs',
               active
                 ? 'bg-white text-brand-700 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800',
+                : 'text-stone-500 hover:text-stone-800',
             )}
           >
             {code}

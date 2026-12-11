@@ -1,7 +1,7 @@
 'use client';
 
 import { Locale, RequestOtpResponseDto } from '@bozorlik/shared';
-import { ArrowLeft, KeyRound, Phone, Sparkles, User } from 'lucide-react';
+import { ArrowLeft, KeyRound, Phone, Terminal, User } from 'lucide-react';
 import React, { useState } from 'react';
 import { BrandLogo } from './BrandLogo';
 import { Button } from './Button';
@@ -113,8 +113,8 @@ export function OtpLoginCard({
         ) : null}
       </div>
 
-      <h1 className="text-xl font-extrabold text-slate-900">{title}</h1>
-      <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+      <h1 className="text-xl font-extrabold text-stone-900">{title}</h1>
+      <p className="mt-1 text-sm text-stone-500">{subtitle}</p>
 
       {displayedError ? (
         <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
@@ -136,7 +136,7 @@ export function OtpLoginCard({
 
           {demoAccounts.length > 0 ? (
             <div className="space-y-1.5 rounded-2xl border border-surface-border bg-surface-canvas p-3">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
                 {locale === 'ru' ? 'Демо аккаунты' : 'Tezkor demo hisoblar'}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -145,7 +145,7 @@ export function OtpLoginCard({
                     key={acc.phone}
                     type="button"
                     onClick={() => setPhone(acc.phone)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-surface-border bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-surface-border bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:border-brand-400 hover:text-brand-700 cursor-pointer"
                   >
                     <span>{acc.label}</span>
                     {acc.badge ? (
@@ -191,7 +191,7 @@ export function OtpLoginCard({
               className="flex w-full items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-left text-xs font-semibold text-amber-900 hover:bg-amber-100/80 cursor-pointer"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-amber-600" />
+                <Terminal className="h-4 w-4 text-amber-600" />
                 Dev OTP: <span className="font-mono text-sm font-extrabold">{devOtp}</span>
               </span>
               <span className="rounded-lg bg-white px-2 py-0.5 text-[11px] font-bold text-amber-700">

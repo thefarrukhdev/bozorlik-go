@@ -26,7 +26,7 @@ function LoginPageContent() {
     <div className="mx-auto flex min-h-[calc(100vh-80px)] max-w-md flex-col justify-center px-4 py-10">
       <Link
         href="/"
-        className="mb-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-brand-700"
+        className="mb-5 inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 transition hover:text-brand-700"
       >
         <ArrowLeft className="h-4 w-4" />
         {t.checkout.backToStore}
@@ -41,7 +41,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-md px-4 py-16 text-center text-sm text-slate-500">
+        <div className="mx-auto max-w-md px-4 py-16 text-center text-sm text-stone-500">
           ...
         </div>
       }

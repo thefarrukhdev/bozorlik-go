@@ -30,7 +30,6 @@ import {
   Search,
   ShieldCheck,
   ShoppingBasket,
-  Sparkles,
   Store,
   Truck,
 } from 'lucide-react';
@@ -41,6 +40,7 @@ import {
   getChainBrandColor,
 } from '@/components/CategoryArtwork';
 import { CustomItemModal } from '@/components/CustomItemModal';
+import { HeroReceipt } from '@/components/HeroReceipt';
 import {
   TASHKENT_PRESET_DISTRICTS,
   useAddress,
@@ -204,76 +204,67 @@ export default function HomePage() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         {/* Left Main Column */}
         <div className="min-w-0 flex-1 space-y-8">
-          {/* Editorial Fresh Craft Hero */}
-          <section className="relative overflow-hidden rounded-3xl border border-brand-800/15 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white shadow-elevated">
+          {/* Hero: the order as a till receipt */}
+          <section className="overflow-hidden rounded-2xl border border-brand-700 bg-surface-card">
             <div className="grid md:grid-cols-12">
-              <div className="relative z-10 flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
-                <div className="space-y-3.5">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-brand-50 backdrop-blur-sm">
-                    <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                    <span>{t.hero.badge}</span>
-                  </div>
-
-                  <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
-                    {t.hero.title}
+              <div className="flex flex-col gap-7 p-6 sm:p-8 md:col-span-7">
+                <div className="space-y-4">
+                  <h1 className="text-3xl font-bold leading-[1.08] tracking-tight text-brand-700 sm:text-[2.5rem]">
+                    {t.hero.titleLead}{' '}
+                    <span className="font-serif text-[1.14em] font-semibold italic">
+                      {t.hero.titleAccent}
+                    </span>
                   </h1>
 
-                  <p className="max-w-xl text-sm leading-relaxed text-brand-50/90">
+                  <p className="max-w-xl text-sm leading-relaxed text-stone-600">
                     {t.hero.subtitle}
                   </p>
                 </div>
 
-                {/* Address Picker Bar + Action CTAs */}
-                <div className="mt-5 space-y-3">
-                  <div className="flex flex-col gap-2 rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur-md sm:flex-row sm:items-center">
+                <div className="space-y-3">
+                  <div className="flex flex-col gap-2">
                     <button
                       type="button"
                       onClick={openAddressModal}
-                      className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl bg-white px-3.5 py-2.5 text-left text-slate-900 shadow-sm transition hover:bg-surface-canvas cursor-pointer"
+                      className="flex min-w-0 cursor-pointer items-center gap-3 rounded-md border border-surface-border bg-white px-3.5 py-2.5 text-left transition-colors hover:border-brand-700"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
-                        <MapPin className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <MapPin className="h-4 w-4 shrink-0 text-stone-500" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-[10px] uppercase tracking-wider text-stone-500">
                           {t.nav.deliverTo}
                         </span>
-                        <span className="block truncate text-sm font-bold text-slate-800">
+                        <span className="block truncate text-sm font-semibold text-brand-700">
                           {hasCustomAddress
                             ? `${selectedAddress.label} — ${selectedAddress.addressText}`
                             : t.hero.addressPromptTitle}
                         </span>
-                      </div>
+                      </span>
                     </button>
 
-                    <div className="flex shrink-0 gap-2">
+                    <div className="flex gap-2">
                       <Button
                         variant="accent"
-                        size="md"
-                        leftIcon={<MapPin className="h-4 w-4" />}
+                        size="lg"
                         onClick={openAddressModal}
-                        className="flex-1 sm:flex-initial"
+                        className="flex-1"
                       >
                         {hasCustomAddress
                           ? t.hero.changeAddress
                           : t.hero.chooseOnMap}
                       </Button>
-                      <button
-                        type="button"
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        leftIcon={<FilePlus2 className="h-4 w-4" />}
                         onClick={handleHeroCustomCta}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20 cursor-pointer"
                       >
-                        <FilePlus2 className="h-4 w-4 text-amber-300" />
-                        <span className="hidden sm:inline">
-                          {t.hero.customListCta}
-                        </span>
-                      </button>
+                        {t.hero.customListCta}
+                      </Button>
                     </div>
                   </div>
 
-                  {/* Quick District Pills */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 text-[11px] font-semibold text-brand-100">
+                    <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-stone-500">
                       {t.hero.quickDistricts}
                     </span>
                     {TASHKENT_PRESET_DISTRICTS.map((preset) => {
@@ -288,10 +279,10 @@ export default function HomePage() {
                           type="button"
                           onClick={() => selectPresetDistrict(preset, locale)}
                           className={cn(
-                            'rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer',
+                            'cursor-pointer rounded-sm border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide transition-colors',
                             active
-                              ? 'bg-white text-brand-800 shadow-sm'
-                              : 'bg-white/15 text-white hover:bg-white/25',
+                              ? 'border-brand-700 bg-brand-700 text-surface-canvas'
+                              : 'border-surface-border text-stone-600 hover:border-brand-700',
                           )}
                         >
                           {name}
@@ -302,25 +293,8 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Editorial Photography */}
-              <div className="relative min-h-[210px] md:col-span-5 md:min-h-full">
-                <img
-                  src="/images/hero-grocery.jpg"
-                  alt="BozorlikGo Fresh Grocery"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/20 to-transparent md:bg-gradient-to-r md:from-brand-800/85 md:via-brand-800/15 md:to-transparent" />
-
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-[11px] font-bold text-slate-900 shadow-sm backdrop-blur">
-                    <Clock className="h-3.5 w-3.5 text-accent-500" />
-                    {t.hero.expressBadge}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3 py-1.5 text-[11px] font-bold text-slate-900 shadow-sm backdrop-blur">
-                    <ShieldCheck className="h-3.5 w-3.5 text-brand-600" />
-                    {t.hero.freshReceipt}
-                  </span>
-                </div>
+              <div className="flex items-center justify-center bg-brand-700 px-5 pb-10 pt-8 md:col-span-5 md:py-10">
+                <HeroReceipt />
               </div>
             </div>
           </section>
@@ -329,10 +303,10 @@ export default function HomePage() {
           <section ref={storesSectionRef} className="space-y-4">
             <div className="flex items-end justify-between gap-2">
               <div>
-                <h2 className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                <h2 className="text-lg font-extrabold tracking-tight text-stone-900 sm:text-xl">
                   {t.stores.sectionTitle}
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-stone-500">
                   {t.stores.sectionSubtitle}
                 </p>
               </div>
@@ -393,7 +367,8 @@ export default function HomePage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span
-                          className="inline-block h-2.5 w-2.5 rounded-full"
+                          aria-hidden="true"
+                          className="inline-block h-2.5 w-2.5"
                           style={{
                             backgroundColor: getChainBrandColor(
                               activeBranch.chain.slug ||
@@ -402,11 +377,11 @@ export default function HomePage() {
                             ),
                           }}
                         />
-                        <h2 className="text-lg font-extrabold text-slate-900">
+                        <h2 className="text-lg font-extrabold text-stone-900">
                           {activeBranch.chain.name} · {activeBranch.name}
                         </h2>
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-0.5 text-xs text-stone-500">
                         {t.catalog.title}
                         {typeof activeBranch.productCount === 'number'
                           ? ` (${activeBranch.productCount} ${t.stores.productsCount})`
@@ -415,7 +390,7 @@ export default function HomePage() {
                     </div>
 
                     <Button
-                      variant="accent"
+                      variant="outline"
                       size="sm"
                       leftIcon={<FilePlus2 className="h-4 w-4" />}
                       onClick={() => setIsCustomModalOpen(true)}
@@ -444,7 +419,7 @@ export default function HomePage() {
                           'flex shrink-0 items-center gap-2.5 rounded-2xl border px-3.5 py-2 text-xs font-bold transition cursor-pointer',
                           selectedCategoryId === 'ALL'
                             ? 'border-brand-600 bg-brand-600 text-white shadow-sm'
-                            : 'border-surface-border bg-surface-canvas text-slate-700 hover:border-brand-300 hover:bg-white',
+                            : 'border-surface-border bg-surface-canvas text-stone-700 hover:border-brand-300 hover:bg-white',
                         )}
                       >
                         <span
@@ -473,19 +448,19 @@ export default function HomePage() {
                             type="button"
                             onClick={() => setSelectedCategoryId(cat.id)}
                             className={cn(
-                              'flex shrink-0 items-center gap-2.5 rounded-2xl border px-3 py-2 text-xs font-bold transition cursor-pointer',
+                              'flex shrink-0 cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold transition-colors',
                               isActive
-                                ? 'border-brand-600 bg-brand-50 text-brand-800 ring-2 ring-brand-600/20'
-                                : 'border-surface-border bg-surface-canvas text-slate-700 hover:border-brand-300 hover:bg-white',
+                                ? 'border-brand-700 bg-brand-700 text-surface-canvas'
+                                : 'border-surface-border bg-surface-card text-stone-700 hover:border-brand-700',
                             )}
                           >
-                            <div className="h-8 w-8 shrink-0 overflow-hidden rounded-xl border border-surface-border/70 bg-white">
-                              <GroceryArtwork
-                                categorySlug={cat.slug}
-                                alt={catName}
-                                iconSize="sm"
-                              />
-                            </div>
+                            <GroceryArtwork
+                              variant="icon"
+                              categorySlug={cat.slug}
+                              alt={catName}
+                              iconSize="sm"
+                              className="h-4 w-4 bg-transparent"
+                            />
                             <span className="whitespace-nowrap">{catName}</span>
                           </button>
                         );
@@ -495,22 +470,22 @@ export default function HomePage() {
                 </Card>
 
                 {/* Prominent Custom Free-Text List Banner */}
-                <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border-2 border-dashed border-accent-400/75 bg-gradient-to-r from-accent-50 via-amber-50/70 to-white p-4 shadow-card sm:flex-row sm:items-center">
+                <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-dashed border-stone-400 bg-surface-card p-4 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-100 text-accent-600">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-surface-border bg-surface-muted text-brand-700">
                       <FilePlus2 className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-extrabold text-slate-900">
+                      <p className="text-sm font-extrabold text-stone-900">
                         {t.catalog.addCustomItemCta}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-600">
+                      <p className="mt-0.5 text-xs text-stone-600">
                         {t.catalog.addCustomItemSubtitle}
                       </p>
                     </div>
                   </div>
                   <Button
-                    variant="accent"
+                    variant="outline"
                     size="sm"
                     leftIcon={<Plus className="h-3.5 w-3.5" />}
                     onClick={() => setIsCustomModalOpen(true)}
@@ -576,7 +551,7 @@ export default function HomePage() {
 
         {/* Sticky Desktop Cart Sidebar */}
         <aside className="hidden lg:block lg:w-[375px] lg:shrink-0 xl:w-[395px]">
-          <div className="sticky top-[77px] h-[calc(100vh-96px)] overflow-hidden rounded-3xl border border-surface-border bg-white shadow-card">
+          <div className="sticky top-[77px] flex max-h-[calc(100vh-96px)] flex-col overflow-hidden rounded-2xl border border-surface-border bg-surface-card">
             <CartPanel
               pricingPolicy={pricingPolicy}
               onOpenCustomItem={
@@ -629,19 +604,14 @@ function StoreBranchCard({
     <Card
       interactive={!isSelected}
       className={cn(
-        'group relative flex flex-col justify-between overflow-hidden text-left transition-all',
-        isSelected
-          ? 'border-brand-600 ring-2 ring-brand-600 bg-brand-50/30 shadow-elevated'
-          : 'hover:border-brand-300',
+        'group relative flex flex-col justify-between overflow-hidden text-left',
+        isSelected && 'border-brand-700 bg-white',
       )}
     >
-      {/* Distinctive Chain Color Top Strip */}
-      <div className="h-1.5 w-full" style={{ backgroundColor: accent }} />
-
       <button
         type="button"
         onClick={onSelect}
-        className="flex flex-1 flex-col justify-between p-4 text-left cursor-pointer"
+        className="flex flex-1 cursor-pointer flex-col justify-between p-4 text-left"
       >
         <div>
           <div className="flex items-center justify-between gap-2">
@@ -651,53 +621,49 @@ function StoreBranchCard({
                   src={logoUrl}
                   alt={branch.chain.name}
                   onError={() => setLogoFailed(true)}
-                  className="h-8 w-8 rounded-xl border border-surface-border bg-white object-contain p-1 shadow-sm"
+                  className="h-7 w-7 rounded-sm border border-surface-border bg-white object-contain p-0.5"
                 />
               ) : (
                 <span
-                  className="flex h-8 w-8 items-center justify-center rounded-xl text-xs font-extrabold text-white shadow-sm"
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 shrink-0"
                   style={{ backgroundColor: accent }}
-                >
-                  {branch.chain.name.slice(0, 1).toUpperCase()}
-                </span>
+                />
               )}
-              <span
-                className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm"
-                style={{ backgroundColor: accent }}
-              >
+              <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-600">
                 {branch.chain.name}
               </span>
             </div>
 
             {isSelected && (
-              <Badge variant="brand" size="sm" dot>
+              <Badge variant="brand" size="sm">
                 <CheckCircle2 className="h-3 w-3" />
                 {t.stores.selectedBadge}
               </Badge>
             )}
           </div>
 
-          <h3 className="mt-3 text-sm font-extrabold text-slate-900 group-hover:text-brand-700">
+          <h3 className="mt-3 text-sm font-semibold text-brand-700">
             {branch.name}
           </h3>
-          <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+          <p className="mt-0.5 line-clamp-1 text-xs text-stone-500">
             {branch.addressText}
           </p>
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-surface-border/80 pt-2.5 text-[11px]">
           <Badge variant="neutral" size="sm">
-            <MapPin className="h-3 w-3 text-brand-600" />
+            <MapPin className="h-3 w-3" />
             {(branch.distanceKm ?? 0).toFixed(1)} {t.stores.kmAway}
           </Badge>
-          <Badge variant="brand" size="sm">
+          <Badge variant="neutral" size="sm">
             <Truck className="h-3 w-3" />
             {formatUzs(
               branch.estimatedDeliveryFee ?? defaultDeliveryFee,
               locale,
             )}
           </Badge>
-          <span className="inline-flex items-center gap-1 pl-0.5 font-medium text-slate-500">
+          <span className="inline-flex items-center gap-1 pl-0.5 font-medium text-stone-500">
             <Clock className="h-3 w-3" />
             {branch.workingHours}
           </span>
@@ -740,50 +706,40 @@ function ProductCard({
       interactive={item.inStock}
       padding="sm"
       className={cn(
-        'flex flex-col justify-between transition-all',
+        'flex flex-col justify-between gap-3',
         !item.inStock
-          ? 'opacity-65'
+          ? 'opacity-60'
           : qtyInCart > 0
-            ? 'border-brand-600 ring-2 ring-brand-600/20 bg-brand-50/20'
+            ? 'border-brand-700 bg-white'
             : '',
       )}
     >
-      <div>
-        <div className="relative h-36 overflow-hidden rounded-xl border border-surface-border/60 bg-surface-canvas">
+      <div className="flex items-start gap-3">
+        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-surface-border">
           <GroceryArtwork
             primaryUrl={item.product.imageUrl}
             categorySlug={categorySlug}
             alt={title}
-            iconSize="lg"
           />
-
-          <span className="absolute left-2 top-2 rounded-lg bg-white/95 px-2 py-0.5 text-[10px] font-bold text-slate-700 shadow-sm backdrop-blur">
-            1 {unitLabel}
-          </span>
-
-          {!item.inStock && (
-            <span className="absolute right-2 top-2 rounded-lg bg-slate-900/80 px-2 py-0.5 text-[10px] font-bold text-white">
-              {t.catalog.outOfStock}
-            </span>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-brand-700">
+            {title}
+          </h3>
+          {desc && (
+            <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-stone-500">
+              {desc}
+            </p>
           )}
         </div>
-
-        <h3 className="mt-2.5 line-clamp-2 text-sm font-bold leading-snug text-slate-900">
-          {title}
-        </h3>
-        {desc && (
-          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
-            {desc}
-          </p>
-        )}
       </div>
 
-      <div className="mt-3 space-y-2.5">
-        <div className="flex items-baseline justify-between gap-1">
-          <span className="text-sm font-extrabold text-slate-900">
+      <div className="space-y-2.5">
+        <div className="flex items-baseline justify-between gap-2 border-t border-dashed border-stone-300 pt-2.5">
+          <span className="num text-sm font-semibold text-brand-700">
             {formatUzs(item.estimatedPrice, locale)}
           </span>
-          <span className="text-[11px] font-medium text-slate-400">
+          <span className="font-mono text-[11px] uppercase text-stone-500">
             / {unitLabel}
           </span>
         </div>
@@ -793,22 +749,22 @@ function ProductCard({
             {t.catalog.outOfStock}
           </Button>
         ) : qtyInCart > 0 ? (
-          <div className="flex items-center justify-between rounded-xl border border-brand-200 bg-brand-50 p-1">
+          <div className="flex items-center justify-between rounded-md border border-brand-700 bg-white">
             <button
               type="button"
               onClick={() => onAdd(-step)}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-brand-700 shadow-sm transition hover:bg-brand-100 active:scale-95 cursor-pointer"
+              className="flex h-8 w-9 cursor-pointer items-center justify-center text-brand-700 transition-colors hover:bg-surface-muted"
               aria-label="Decrease quantity"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
-            <span className="text-xs font-extrabold text-brand-900">
+            <span className="num text-xs font-semibold text-brand-700">
               {qtyInCart} {unitLabel}
             </span>
             <button
               type="button"
               onClick={() => onAdd(step)}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm transition hover:bg-brand-700 active:scale-95 cursor-pointer"
+              className="flex h-8 w-9 cursor-pointer items-center justify-center bg-brand-700 text-surface-canvas transition-colors hover:bg-brand-800"
               aria-label="Increase quantity"
             >
               <Plus className="h-3.5 w-3.5" />
@@ -816,7 +772,7 @@ function ProductCard({
           </div>
         ) : (
           <Button
-            variant="emerald"
+            variant="primary"
             size="sm"
             fullWidth
             leftIcon={<Plus className="h-3.5 w-3.5" />}

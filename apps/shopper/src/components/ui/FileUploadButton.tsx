@@ -79,7 +79,7 @@ export function FileUploadButton({
             className="h-44 w-full rounded-none border-0"
           />
           <div className="flex items-center justify-between bg-brand-900 px-3.5 py-2.5 text-white">
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-stone-300">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               {t('uploadedOk')}
             </span>
@@ -108,7 +108,7 @@ export function FileUploadButton({
             compact ? 'min-h-[48px] py-2.5 text-sm' : 'min-h-[80px] py-4 text-sm',
             value
               ? 'border-brand-400 bg-brand-50/70 text-brand-800'
-              : 'border-surface-border bg-surface-canvas text-slate-700 hover:border-brand-500 hover:bg-brand-50/40',
+              : 'border-surface-border bg-surface-canvas text-stone-700 hover:border-brand-500 hover:bg-brand-50/40',
             uploading && 'opacity-70',
           )}
         >

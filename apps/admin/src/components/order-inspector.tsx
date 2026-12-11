@@ -144,7 +144,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
 
   if (orderQuery.isLoading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-slate-500">
+      <div className="flex items-center justify-center gap-2 py-20 text-stone-500">
         <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
         <span className="text-sm font-medium">{t('loading')}</span>
       </div>
@@ -186,24 +186,24 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-lg font-extrabold text-slate-900">
+              <span className="font-mono text-lg font-extrabold text-stone-900">
                 #{order.orderNumber}
               </span>
               <OrderStatusBadge status={order.status} locale={locale} size="md" />
               {order.requiresPriceApproval ? (
-                <Badge variant="warning" size="md" dot pulse>
+                <Badge variant="warning" size="md" dot>
                   <AlertTriangle className="h-3.5 w-3.5" />
                   <span>{t('priceApprovalAlert')}</span>
                 </Badge>
               ) : null}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-stone-500">
               <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5 text-slate-400" />
+                <Clock className="h-3.5 w-3.5 text-stone-400" />
                 {formatDateTime(order.createdAt, locale)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CreditCard className="h-3.5 w-3.5 text-slate-400" />
+                <CreditCard className="h-3.5 w-3.5 text-stone-400" />
                 <span>{getPaymentMethodLabel(order.paymentMethod, locale)}</span>
                 <Badge variant={paymentStatusMeta.variant}>
                   {paymentStatusMeta.label}
@@ -211,7 +211,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
               </span>
               <span>
                 {t('scheduledSlot')}:{' '}
-                <strong className="text-slate-700">
+                <strong className="text-stone-700">
                   {order.scheduledSlot || t('asapSlot')}
                 </strong>
               </span>
@@ -221,7 +221,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
           {order.deliveryPin ? (
             <div className="flex items-center gap-2 rounded-xl bg-brand-900 px-3.5 py-2 text-xs text-white shadow-xs">
               <KeyRound className="h-3.5 w-3.5 text-brand-500" />
-              <span className="text-emerald-200/80">{t('deliveryPin')}:</span>
+              <span className="text-stone-300">{t('deliveryPin')}:</span>
               <span className="font-mono text-sm font-extrabold tracking-widest text-brand-200">
                 {order.deliveryPin}
               </span>
@@ -244,23 +244,23 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         {/* Customer & Address */}
         <Card padding="md" className="space-y-3">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
             {t('inspectorCustomer')}
           </div>
           <div>
-            <div className="text-sm font-bold text-slate-900">
+            <div className="text-sm font-bold text-stone-900">
               {order.customer.fullName || '—'}
             </div>
-            <div className="mt-1 flex items-center gap-1.5 font-mono text-xs text-slate-600">
-              <Phone className="h-3.5 w-3.5 text-slate-400" />
+            <div className="mt-1 flex items-center gap-1.5 font-mono text-xs text-stone-600">
+              <Phone className="h-3.5 w-3.5 text-stone-400" />
               <span>{order.customer.phone}</span>
             </div>
           </div>
-          <div className="space-y-1.5 border-t border-surface-border pt-3 text-xs text-slate-600">
+          <div className="space-y-1.5 border-t border-surface-border pt-3 text-xs text-stone-600">
             <div className="flex items-start gap-1.5">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700" />
               <div>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-stone-800">
                   {order.addressSnapshot.label}:{' '}
                 </span>
                 <span>{order.addressSnapshot.addressText}</span>
@@ -269,7 +269,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
             {(order.addressSnapshot.entrance ||
               order.addressSnapshot.floor ||
               order.addressSnapshot.apartment) ? (
-              <div className="pl-5 text-[11px] text-slate-500">
+              <div className="pl-5 text-[11px] text-stone-500">
                 {[
                   order.addressSnapshot.entrance &&
                     `Pod'ezd: ${order.addressSnapshot.entrance}`,
@@ -283,11 +283,11 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
               </div>
             ) : null}
             {order.addressSnapshot.comment ? (
-              <div className="pl-5 text-[11px] italic text-slate-500">
+              <div className="pl-5 text-[11px] italic text-stone-500">
                 &ldquo;{order.addressSnapshot.comment}&rdquo;
               </div>
             ) : null}
-            <div className="pl-5 font-mono text-[11px] text-slate-400">
+            <div className="pl-5 font-mono text-[11px] text-stone-400">
               {order.addressSnapshot.lat.toFixed(5)},{' '}
               {order.addressSnapshot.lng.toFixed(5)} · {order.distanceKm} km
             </div>
@@ -296,27 +296,27 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
 
         {/* Store Branch */}
         <Card padding="md" className="space-y-3">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
             {t('inspectorBranch')}
           </div>
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
               <Store className="h-4 w-4" />
             </div>
-            <div className="text-sm font-bold text-slate-900">
+            <div className="text-sm font-bold text-stone-900">
               {order.chainName} — {order.branchName}
             </div>
           </div>
           {order.branch ? (
-            <div className="space-y-1 text-xs text-slate-600">
+            <div className="space-y-1 text-xs text-stone-600">
               <p>{order.branch.addressText}</p>
-              <p className="font-mono text-[11px] text-slate-400">
+              <p className="font-mono text-[11px] text-stone-400">
                 {order.branch.workingHours} · {order.branch.lat.toFixed(5)},{' '}
                 {order.branch.lng.toFixed(5)}
               </p>
             </div>
           ) : null}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-border pt-3 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-surface-border pt-3 text-xs text-stone-500">
             <span>{t('itemPolicyCol')}:</span>
             <Badge variant="neutral">
               {SUBSTITUTION_POLICY_LABELS[order.substitutionPolicy]?.[locale] ??
@@ -328,7 +328,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
         {/* Shopper Assign / Reassign */}
         <Card padding="md" className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
               {t('inspectorShopper')}
             </div>
             {order.shopper ? (
@@ -345,12 +345,12 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
 
           {order.shopper ? (
             <div className="space-y-0.5 text-xs">
-              <div className="text-sm font-bold text-slate-900">
+              <div className="text-sm font-bold text-stone-900">
                 {order.shopper.fullName || order.shopper.phone}
               </div>
-              <div className="font-mono text-slate-600">{order.shopper.phone}</div>
+              <div className="font-mono text-stone-600">{order.shopper.phone}</div>
               {order.shopper.vehicleType ? (
-                <div className="text-slate-500">
+                <div className="text-stone-500">
                   {getVehicleLabel(order.shopper.vehicleType, locale)}
                 </div>
               ) : null}
@@ -393,7 +393,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
       {/* Financials & Price Variance */}
       <Card>
         <CardHeader className="py-3.5">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-stone-500">
             {t('inspectorFinancials')}
           </CardTitle>
           {variancePercent !== null ? (
@@ -415,28 +415,28 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
         <CardContent className="p-4">
           <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-xl border border-surface-border bg-surface-canvas p-3">
-              <div className="text-slate-500">{t('estimatedItems')}</div>
-              <div className="mt-1 font-bold text-slate-900 tabular-nums">
+              <div className="text-stone-500">{t('estimatedItems')}</div>
+              <div className="mt-1 font-bold text-stone-900 tabular-nums">
                 {formatUzs(order.estimatedItemsTotal, locale)}
               </div>
             </div>
             <div className="rounded-xl border border-surface-border bg-surface-canvas p-3">
-              <div className="text-slate-500">{t('actualItems')}</div>
-              <div className="mt-1 font-bold text-slate-900 tabular-nums">
+              <div className="text-stone-500">{t('actualItems')}</div>
+              <div className="mt-1 font-bold text-stone-900 tabular-nums">
                 {order.actualItemsTotal !== null
                   ? formatUzs(order.actualItemsTotal, locale)
                   : '—'}
               </div>
             </div>
             <div className="rounded-xl border border-surface-border bg-surface-canvas p-3">
-              <div className="text-slate-500">{t('serviceFee')}</div>
-              <div className="mt-1 font-bold text-slate-900 tabular-nums">
+              <div className="text-stone-500">{t('serviceFee')}</div>
+              <div className="mt-1 font-bold text-stone-900 tabular-nums">
                 {formatUzs(order.serviceFee, locale)}
               </div>
             </div>
             <div className="rounded-xl border border-surface-border bg-surface-canvas p-3">
-              <div className="text-slate-500">{t('deliveryFee')}</div>
-              <div className="mt-1 font-bold text-slate-900 tabular-nums">
+              <div className="text-stone-500">{t('deliveryFee')}</div>
+              <div className="mt-1 font-bold text-stone-900 tabular-nums">
                 {formatUzs(order.deliveryFee, locale)}
               </div>
             </div>
@@ -446,7 +446,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
                 {formatUzs(order.finalTotal ?? order.estimatedTotal, locale)}
               </div>
               {order.finalTotal !== null ? (
-                <div className="mt-0.5 text-[10px] text-slate-500 tabular-nums">
+                <div className="mt-0.5 text-[10px] text-stone-500 tabular-nums">
                   Est: {formatUzs(order.estimatedTotal, locale)}
                 </div>
               ) : null}
@@ -464,13 +464,13 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
       {/* Items Table */}
       <Card className="overflow-hidden">
         <CardHeader className="py-3.5">
-          <CardTitle className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <CardTitle className="text-xs font-bold uppercase tracking-wider text-stone-500">
             {t('inspectorItems')} ({order.items.length})
           </CardTitle>
         </CardHeader>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+            <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">{t('itemNameCol')}</th>
                 <th className="px-3 py-2.5 font-semibold">{t('itemQtyCol')}</th>
@@ -489,14 +489,14 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
                     className="align-top transition-colors hover:bg-surface-canvas/70"
                   >
                     <td className="px-4 py-3">
-                      <div className="flex flex-wrap items-center gap-1.5 font-semibold text-slate-900">
+                      <div className="flex flex-wrap items-center gap-1.5 font-semibold text-stone-900">
                         <span>{item.nameSnapshot}</span>
                         {!item.productId ? (
                           <Badge variant="accent">{t('customItemTag')}</Badge>
                         ) : null}
                       </div>
                       {item.note ? (
-                        <div className="mt-0.5 text-[11px] italic text-slate-500">
+                        <div className="mt-0.5 text-[11px] italic text-stone-500">
                           {item.note}
                         </div>
                       ) : null}
@@ -511,20 +511,20 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
                       ) : null}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 tabular-nums">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-stone-700">
                         {item.requestedQty} {unitLabel}
                       </span>
-                      <span className="text-slate-400"> / </span>
-                      <span className="font-bold text-slate-900">
+                      <span className="text-stone-400"> / </span>
+                      <span className="font-bold text-stone-900">
                         {item.actualQty !== null ? `${item.actualQty} ${unitLabel}` : '—'}
                       </span>
                     </td>
                     <td className="whitespace-nowrap px-3 py-3 tabular-nums">
-                      <div className="text-slate-600">
+                      <div className="text-stone-600">
                         {formatUzs(item.estimatedUnitPrice, locale)}
                       </div>
                       {item.actualUnitPrice !== null ? (
-                        <div className="font-bold text-slate-900">
+                        <div className="font-bold text-stone-900">
                           {formatUzs(item.actualUnitPrice, locale)}
                         </div>
                       ) : null}
@@ -532,7 +532,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
                     <td className="px-3 py-3">
                       <Badge variant={itemMeta.variant}>{itemMeta.label}</Badge>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3 text-stone-600">
                       {SUBSTITUTION_POLICY_LABELS[item.substitutionPolicy]?.[locale] ??
                         item.substitutionPolicy}
                     </td>
@@ -549,7 +549,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
         {/* Receipt Preview */}
         <Card className="flex flex-col overflow-hidden">
           <CardHeader className="bg-surface-canvas py-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-600">
               <Receipt className="h-4 w-4 text-brand-700" />
               <span>{t('inspectorReceipt')}</span>
             </div>
@@ -567,7 +567,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
               className="h-72 w-full bg-surface-muted"
               imgClassName="object-contain"
               fallback={
-                <div className="flex h-72 w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-surface-border bg-surface-canvas p-6 text-slate-400">
+                <div className="flex h-72 w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-surface-border bg-surface-canvas p-6 text-stone-400">
                   <Receipt className="h-6 w-6" />
                   <span className="text-xs font-medium">{t('noReceipt')}</span>
                 </div>
@@ -598,7 +598,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
       {/* Dispatcher Status Override / Dispute / Cancel Controls */}
       <Card>
         <CardHeader className="py-3.5">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-600">
             <ShieldAlert className="h-4 w-4 text-accent-600" />
             <span>{t('inspectorActions')}</span>
           </div>
@@ -692,7 +692,7 @@ export function OrderInspector({ orderId }: OrderInspectorProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-stone-500">
                 {t('overrideStatusLabel')}
               </span>
               <div className="w-56">

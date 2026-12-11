@@ -25,28 +25,31 @@ export interface ButtonProps
   fullWidth?: boolean;
 }
 
+// `primary` is ink on paper; `accent` (anor red) is the single emphasis colour
+// and should mark at most one action per screen. `emerald` is a legacy alias of
+// `primary` kept so existing call sites compile.
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-700 text-white shadow-sm hover:bg-brand-800 active:bg-brand-900 focus-visible:ring-brand-600/30',
+    'border border-brand-700 bg-brand-700 text-surface-canvas hover:bg-brand-800 active:bg-brand-900',
   emerald:
-    'bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800 focus-visible:ring-brand-500/30',
+    'border border-brand-700 bg-brand-700 text-surface-canvas hover:bg-brand-800 active:bg-brand-900',
   accent:
-    'bg-accent-500 text-white shadow-sm hover:bg-accent-600 active:bg-accent-600 focus-visible:ring-accent-500/30',
+    'border border-accent-500 bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-600',
   secondary:
-    'bg-surface-muted text-slate-800 hover:bg-stone-200/80 active:bg-stone-300/70 focus-visible:ring-slate-400/30',
+    'border border-transparent bg-surface-muted text-brand-700 hover:bg-brand-100 active:bg-brand-200',
   outline:
-    'border border-surface-border bg-white text-slate-800 hover:bg-surface-canvas active:bg-surface-muted focus-visible:ring-brand-500/20',
+    'border border-surface-border bg-surface-card text-brand-700 hover:border-brand-700 active:bg-surface-muted',
   ghost:
-    'bg-transparent text-slate-700 hover:bg-surface-muted active:bg-stone-200/70 focus-visible:ring-slate-400/20',
+    'border border-transparent bg-transparent text-brand-600 hover:bg-surface-muted active:bg-brand-100',
   danger:
-    'bg-rose-600 text-white shadow-sm hover:bg-rose-700 active:bg-rose-800 focus-visible:ring-rose-500/30',
+    'border border-rose-700 bg-rose-700 text-white hover:bg-rose-800 active:bg-rose-900',
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-sm rounded-xl gap-2',
-  lg: 'h-11 px-5 text-sm rounded-xl gap-2',
-  xl: 'h-12 px-6 text-base rounded-2xl gap-2.5',
+  sm: 'h-8 px-3 text-xs rounded-md gap-1.5',
+  md: 'h-10 px-4 text-sm rounded-md gap-2',
+  lg: 'h-11 px-5 text-sm rounded-md gap-2',
+  xl: 'h-12 px-6 text-base rounded-md gap-2.5',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -73,7 +76,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={isDisabled}
         className={cn(
-          'inline-flex items-center justify-center font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-4 disabled:pointer-events-none disabled:opacity-55 cursor-pointer',
+          'inline-flex cursor-pointer items-center justify-center font-semibold transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:pointer-events-none disabled:opacity-50',
           VARIANT_STYLES[variant],
           SIZE_STYLES[size],
           fullWidth && 'w-full',

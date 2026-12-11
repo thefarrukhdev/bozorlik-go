@@ -80,7 +80,7 @@ export function ProtectedImage({
       fallback ?? (
         <div
           className={cn(
-            'flex flex-col items-center justify-center rounded-xl border border-surface-border bg-surface-muted p-4 text-slate-400',
+            'flex flex-col items-center justify-center rounded-xl border border-surface-border bg-surface-muted p-4 text-stone-400',
             className,
           )}
         >
@@ -110,7 +110,7 @@ export function ProtectedImage({
           className={cn('h-full w-full object-cover', imgClassName)}
         />
         {enableLightbox ? (
-          <span className="pointer-events-none absolute right-2 top-2 rounded-lg bg-slate-900/65 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="pointer-events-none absolute right-2 top-2 rounded-lg bg-stone-900/65 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100">
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
         ) : null}
@@ -118,7 +118,7 @@ export function ProtectedImage({
 
       {lightboxOpen ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-stone-950/85 p-4"
           onClick={() => setLightboxOpen(false)}
           role="dialog"
           aria-modal="true"

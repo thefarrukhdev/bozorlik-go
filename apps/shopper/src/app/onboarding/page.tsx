@@ -171,10 +171,10 @@ export default function OnboardingPage() {
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-extrabold text-slate-900">
+                  <h2 className="text-lg font-extrabold text-stone-900">
                     {t('statusApprovedTitle')}
                   </h2>
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="text-xs font-medium text-stone-500">
                     {vehicleLabel(profile.vehicleType)} • {user.phone}
                   </p>
                 </div>
@@ -208,16 +208,15 @@ export default function OnboardingPage() {
                 variant={VERIFICATION_BADGE_VARIANT[profile.status]}
                 size="md"
                 dot
-                pulse
               >
                 {verificationLabel(profile.status)}
               </Badge>
             </div>
 
-            <h2 className="mt-4 text-lg font-extrabold text-slate-900">
+            <h2 className="mt-4 text-lg font-extrabold text-stone-900">
               {t('statusPendingTitle')}
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
               {t('statusPendingDesc')}
             </p>
             {profile.verificationNote && (
@@ -226,16 +225,16 @@ export default function OnboardingPage() {
               </div>
             )}
 
-            <div className="mt-4 rounded-2xl border border-surface-border bg-surface-canvas p-3.5 text-xs text-slate-600">
+            <div className="mt-4 rounded-2xl border border-surface-border bg-surface-canvas p-3.5 text-xs text-stone-600">
               <div className="flex items-center justify-between py-1">
                 <span>{t('phoneLabel')}:</span>
-                <span className="font-mono font-bold text-slate-900">
+                <span className="font-mono font-bold text-stone-900">
                   {user.phone}
                 </span>
               </div>
               <div className="flex items-center justify-between py-1">
                 <span>{t('vehicleTypeLabel')}:</span>
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-stone-900">
                   {vehicleLabel(profile.vehicleType)}
                 </span>
               </div>
@@ -302,10 +301,10 @@ export default function OnboardingPage() {
               </Badge>
             </div>
 
-            <h2 className="mt-4 text-lg font-extrabold text-slate-900">
+            <h2 className="mt-4 text-lg font-extrabold text-stone-900">
               {t('statusSuspendedTitle')}
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-sm leading-relaxed text-stone-600">
               {t('statusSuspendedDesc')}
             </p>
             {profile.verificationNote && (
@@ -351,10 +350,10 @@ export default function OnboardingPage() {
           <Card padding="md" className="rounded-3xl">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <h2 className="text-lg font-extrabold text-slate-900">
+                <h2 className="text-lg font-extrabold text-stone-900">
                   {t('onboardingTitle')}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                <p className="mt-1 text-xs leading-relaxed text-stone-500">
                   {t('onboardingSubtitle')}
                 </p>
               </div>
@@ -370,7 +369,7 @@ export default function OnboardingPage() {
               />
 
               <div>
-                <label className="mb-2 block text-xs font-semibold text-slate-700">
+                <label className="mb-2 block text-xs font-semibold text-stone-700">
                   {t('vehicleTypeLabel')}
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -386,7 +385,7 @@ export default function OnboardingPage() {
                           'flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-2xl border-2 p-3 text-xs font-bold transition active:scale-[0.98] cursor-pointer',
                           active
                             ? 'border-brand-700 bg-brand-50 text-brand-800'
-                            : 'border-surface-border bg-white text-slate-600 hover:border-stone-300',
+                            : 'border-surface-border bg-white text-stone-600 hover:border-stone-300',
                         )}
                       >
                         <Icon className="h-5 w-5" />
@@ -398,7 +397,7 @@ export default function OnboardingPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-stone-700">
                   {t('idDocLabel')}
                 </label>
                 <FileUploadButton
@@ -411,7 +410,7 @@ export default function OnboardingPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-stone-700">
                   {t('selfieLabel')}
                 </label>
                 <FileUploadButton

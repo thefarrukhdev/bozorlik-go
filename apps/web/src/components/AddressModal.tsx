@@ -27,7 +27,7 @@ import { useI18n } from '@/lib/i18n';
 const AddressMapPicker = dynamic(() => import('./AddressMapPicker'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-64 w-full items-center justify-center rounded-2xl border border-surface-border bg-surface-muted text-sm text-slate-500 sm:h-72">
+    <div className="flex h-64 w-full items-center justify-center rounded-2xl border border-surface-border bg-surface-muted text-sm text-stone-500 sm:h-72">
       <Loader2 className="mr-2 h-4 w-4 animate-spin text-brand-600" />
       OpenStreetMap...
     </div>
@@ -137,7 +137,7 @@ export function AddressModal() {
       <div className="space-y-5">
         {isAuthenticated && savedAddresses.length > 0 && (
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-400">
               {t.address.savedTitle}
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -177,7 +177,7 @@ export function AddressModal() {
                       className="flex-1 text-left cursor-pointer"
                     >
                       <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-slate-900">
+                        <span className="text-sm font-bold text-stone-900">
                           {addr.label}
                         </span>
                         {addr.isDefault && (
@@ -189,14 +189,14 @@ export function AddressModal() {
                           <Check className="h-3.5 w-3.5 text-brand-600" />
                         )}
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
+                      <p className="mt-0.5 line-clamp-2 text-xs text-stone-600">
                         {addr.addressText}
                       </p>
                     </button>
                     <button
                       type="button"
                       onClick={() => removeSavedAddress(addr.id)}
-                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                      className="rounded-lg p-1.5 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
                       title={t.address.deleteSaved}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -210,7 +210,7 @@ export function AddressModal() {
 
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-400">
               {t.address.presetsLabel}
             </span>
             <Button
@@ -245,7 +245,7 @@ export function AddressModal() {
                     'rounded-full border px-3 py-1.5 text-xs font-semibold transition cursor-pointer',
                     active
                       ? 'border-brand-600 bg-brand-600 text-white shadow-sm'
-                      : 'border-surface-border bg-surface-canvas text-slate-700 hover:border-brand-400 hover:bg-brand-50',
+                      : 'border-surface-border bg-surface-canvas text-stone-700 hover:border-brand-400 hover:bg-brand-50',
                   )}
                 >
                   {name}
@@ -264,9 +264,9 @@ export function AddressModal() {
               setLng(nextLng);
             }}
           />
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-stone-500">
             <span>{t.address.mapHint}</span>
-            <span className="font-mono text-[11px] text-slate-400">
+            <span className="font-mono text-[11px] text-stone-400">
               {lat.toFixed(4)}, {lng.toFixed(4)}
             </span>
           </div>
@@ -274,7 +274,7 @@ export function AddressModal() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               {t.address.labelField}
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -287,7 +287,7 @@ export function AddressModal() {
                     'rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer',
                     label === item
                       ? 'border-brand-600 bg-brand-50 text-brand-700'
-                      : 'border-surface-border bg-white text-slate-600 hover:bg-surface-canvas',
+                      : 'border-surface-border bg-white text-stone-600 hover:bg-surface-canvas',
                   )}
                 >
                   {item}

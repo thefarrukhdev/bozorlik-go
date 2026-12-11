@@ -79,7 +79,7 @@ export default function OrdersPage() {
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
             <ClipboardList className="h-6 w-6" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-extrabold tracking-tight text-stone-900">
             {t.orders.title}
           </h1>
         </div>
@@ -100,7 +100,7 @@ export default function OrdersPage() {
                 'rounded-xl px-4 py-1.5 text-xs font-bold transition cursor-pointer',
                 tab === item.key
                   ? 'bg-brand-700 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900',
+                  : 'text-stone-600 hover:text-stone-900',
               )}
             >
               {item.label}
@@ -156,27 +156,27 @@ export default function OrdersPage() {
                 <Card interactive padding="md">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-sm font-extrabold text-slate-900">
+                      <span className="font-mono text-sm font-extrabold text-stone-900">
                         #{order.orderNumber}
                       </span>
                       <OrderStatusBadge status={order.status} locale={locale} />
                     </div>
-                    <span className="text-xs font-medium text-slate-400">
+                    <span className="text-xs font-medium text-stone-400">
                       {dateText}
                     </span>
                   </div>
 
                   <div className="mt-3.5 grid gap-3 sm:grid-cols-3 sm:items-center">
                     <div className="space-y-1 sm:col-span-2">
-                      <p className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                      <p className="flex items-center gap-1.5 text-sm font-bold text-stone-900">
                         <Store className="h-4 w-4 text-brand-600" />
                         {order.chainName} · {order.branchName}
                       </p>
-                      <p className="flex items-center gap-1.5 text-xs text-slate-600">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <p className="flex items-center gap-1.5 text-xs text-stone-600">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-stone-400" />
                         <span className="line-clamp-1">{order.addressText}</span>
                       </p>
-                      <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500">
+                      <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-stone-500">
                         <span>
                           {order.itemsCount} {t.orders.items}
                         </span>
@@ -191,12 +191,12 @@ export default function OrdersPage() {
 
                     <div className="flex items-center justify-between border-t border-surface-border pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                       <div className="sm:text-right">
-                        <span className="block text-[11px] text-slate-400">
+                        <span className="block text-[11px] text-stone-400">
                           {order.finalTotal !== null
                             ? t.orders.finalTotal
                             : t.orders.estimatedTotal}
                         </span>
-                        <span className="text-base font-extrabold text-slate-900">
+                        <span className="text-base font-extrabold text-stone-900">
                           {formatUzs(total, locale)}
                         </span>
                       </div>

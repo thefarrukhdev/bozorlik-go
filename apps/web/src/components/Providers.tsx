@@ -33,7 +33,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <AuthProvider>
             <AddressProvider>
               <CartProvider>
-                <div className="min-h-screen bg-surface-canvas text-slate-900">
+                <div className="min-h-screen bg-surface-canvas text-stone-900">
                   <Navbar />
                   <main>{children}</main>
                 </div>

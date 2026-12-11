@@ -35,7 +35,6 @@ import {
   Package,
   Plus,
   Search,
-  Sparkles,
   Upload,
 } from 'lucide-react';
 import {
@@ -315,10 +314,10 @@ export default function CatalogPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
             {t('catalogTitle')}
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {t('catalogSubtitle')}
           </p>
         </div>
@@ -347,7 +346,7 @@ export default function CatalogPage() {
 
       {/* Categories Strip */}
       <Card padding="sm" className="space-y-2.5">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
           {t('categoriesTitle')} ({categories.length})
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -358,7 +357,7 @@ export default function CatalogPage() {
               'rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
               categoryFilter === ''
                 ? 'border-brand-700 bg-brand-700 text-white shadow-xs'
-                : 'border-surface-border bg-surface-canvas text-slate-600 hover:bg-surface-muted',
+                : 'border-surface-border bg-surface-canvas text-stone-600 hover:bg-surface-muted',
             )}
           >
             {t('allCategories')}
@@ -374,7 +373,7 @@ export default function CatalogPage() {
                   'rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
                   active
                     ? 'border-brand-600 bg-brand-600 text-white shadow-xs'
-                    : 'border-surface-border bg-surface-canvas text-slate-700 hover:bg-surface-muted',
+                    : 'border-surface-border bg-surface-canvas text-stone-700 hover:bg-surface-muted',
                 )}
               >
                 {locale === 'ru' ? cat.nameRu : cat.nameUz}{' '}
@@ -393,8 +392,8 @@ export default function CatalogPage() {
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900">{t('csvTitle')}</h2>
-              <p className="mt-0.5 text-xs text-slate-500">{t('csvSubtitle')}</p>
+              <h2 className="text-sm font-bold text-stone-900">{t('csvTitle')}</h2>
+              <p className="mt-0.5 text-xs text-stone-500">{t('csvSubtitle')}</p>
             </div>
           </div>
 
@@ -403,7 +402,7 @@ export default function CatalogPage() {
               type="button"
               variant="outline"
               size="sm"
-              leftIcon={<Sparkles className="h-3.5 w-3.5 text-amber-600" />}
+              leftIcon={<FileSpreadsheet className="h-3.5 w-3.5 text-amber-600" />}
               className="border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
               onClick={() => {
                 setCsvText(buildSampleCsv(categories));
@@ -424,7 +423,7 @@ export default function CatalogPage() {
               {t('csvDownloadTemplate')}
             </Button>
 
-            <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-surface-muted">
+            <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-surface-border bg-white px-3 text-xs font-semibold text-stone-700 transition-colors hover:bg-surface-muted">
               <Upload className="h-3.5 w-3.5" />
               <span>{t('csvUploadFile')}</span>
               <input
@@ -441,7 +440,7 @@ export default function CatalogPage() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="space-y-1.5 lg:col-span-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-slate-700">
+                <label className="text-xs font-semibold text-stone-700">
                   {t('csvTextareaLabel')}
                 </label>
                 {csvPreview.rows.length > 0 ? (
@@ -481,14 +480,14 @@ export default function CatalogPage() {
 
                 {csvPreview.rows.length > 0 ? (
                   <div className="max-h-28 overflow-auto rounded-xl border border-surface-border bg-white p-2.5">
-                    <div className="mb-1 font-mono text-[10px] font-semibold text-slate-400">
+                    <div className="mb-1 font-mono text-[10px] font-semibold text-stone-400">
                       Preview ({Math.min(3, csvPreview.rows.length)} /{' '}
                       {csvPreview.rows.length})
                     </div>
                     {csvPreview.rows.slice(0, 3).map((row, idx) => (
                       <div
                         key={idx}
-                        className="truncate border-t border-surface-border py-1 font-mono text-[11px] text-slate-700"
+                        className="truncate border-t border-surface-border py-1 font-mono text-[11px] text-stone-700"
                       >
                         {row.join(' | ')}
                       </div>
@@ -520,7 +519,7 @@ export default function CatalogPage() {
           {csvResult ? (
             <div className="space-y-2 rounded-2xl border border-surface-border bg-surface-canvas p-3.5">
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                <span className="font-bold text-slate-900">{t('csvResultTitle')}:</span>
+                <span className="font-bold text-stone-900">{t('csvResultTitle')}:</span>
                 <Badge variant="success">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>
@@ -574,7 +573,7 @@ export default function CatalogPage() {
         </div>
 
         <div className="flex items-center gap-2 text-xs">
-          <span className="font-semibold text-slate-500">{t('filterByBranch')}</span>
+          <span className="font-semibold text-stone-500">{t('filterByBranch')}</span>
           <div className="w-56">
             <Select
               value={branchFilter}
@@ -595,7 +594,7 @@ export default function CatalogPage() {
       {/* Products Table */}
       <Card className="overflow-hidden">
         {productsQuery.isLoading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-400">
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-stone-400">
             <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
             <span>{t('loading')}</span>
           </div>
@@ -613,7 +612,7 @@ export default function CatalogPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+              <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">{t('productCol')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('categoryCol')}</th>
@@ -640,33 +639,33 @@ export default function CatalogPage() {
                               getAccessToken={getStoredAccessToken}
                               enableLightbox={false}
                               className="h-full w-full rounded-none border-0 bg-transparent"
-                              fallback={<Package className="h-4 w-4 text-slate-400" />}
+                              fallback={<Package className="h-4 w-4 text-stone-400" />}
                             />
                           ) : (
-                            <Package className="h-4 w-4 text-slate-400" />
+                            <Package className="h-4 w-4 text-stone-400" />
                           )}
                         </div>
                         <div>
-                          <div className="font-bold text-slate-900">
+                          <div className="font-bold text-stone-900">
                             {locale === 'ru' ? product.nameRu : product.nameUz}
                           </div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-[11px] text-stone-500">
                             {locale === 'ru' ? product.nameUz : product.nameRu}
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-slate-700">
+                    <td className="whitespace-nowrap px-3 py-3 text-stone-700">
                       {product.category
                         ? locale === 'ru'
                           ? product.category.nameRu
                           : product.category.nameUz
                         : '—'}
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                       {UNIT_LABELS[product.unit]?.[locale] ?? product.unit}
                     </td>
-                    <td className="px-3 py-3 font-mono text-[11px] text-slate-500">
+                    <td className="px-3 py-3 font-mono text-[11px] text-stone-500">
                       {product.sku || '—'}
                     </td>
                     <td className="px-3 py-3">
@@ -693,7 +692,7 @@ export default function CatalogPage() {
                             ))}
                         </div>
                       ) : (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-stone-400">—</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -929,7 +928,7 @@ export default function CatalogPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               {t('productImageUrl')}
             </label>
             <div className="flex items-center gap-2">
@@ -941,7 +940,7 @@ export default function CatalogPage() {
                   placeholder="/uploads/..."
                 />
               </div>
-              <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-surface-border bg-surface-canvas px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-surface-muted">
+              <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-surface-border bg-surface-canvas px-3 text-xs font-semibold text-stone-700 transition-colors hover:bg-surface-muted">
                 {uploadProdImageMutation.isPending ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
@@ -963,7 +962,7 @@ export default function CatalogPage() {
 
           {/* Branch Offering Price & Stock */}
           <div className="space-y-3 rounded-2xl border border-surface-border bg-surface-canvas p-4">
-            <div className="text-xs font-bold text-slate-800">
+            <div className="text-xs font-bold text-stone-800">
               {t('branchOfferingSection')}
             </div>
             <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-3">
@@ -996,7 +995,7 @@ export default function CatalogPage() {
                   onChange={(e) => setOfferingInStock(e.target.checked)}
                   className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-brand-500"
                 />
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-stone-800">
                   {t('inStockLabel')}
                 </span>
               </label>
@@ -1010,7 +1009,7 @@ export default function CatalogPage() {
               onChange={(e) => setProdActive(e.target.checked)}
               className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-brand-500"
             />
-            <span className="font-semibold text-slate-800">{t('active')}</span>
+            <span className="font-semibold text-stone-800">{t('active')}</span>
           </label>
         </form>
       </Modal>

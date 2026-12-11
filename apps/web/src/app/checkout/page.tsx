@@ -29,7 +29,7 @@ import {
   Lock,
   MapPin,
   ShoppingBag,
-  Sparkles,
+  PenLine,
   Store,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -186,13 +186,13 @@ export default function CheckoutPage() {
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
       <Link
         href="/"
-        className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-brand-700"
+        className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 transition hover:text-brand-700"
       >
         <ArrowLeft className="h-4 w-4" />
         {t.checkout.backToStore}
       </Link>
 
-      <h1 className="mb-6 text-2xl font-extrabold tracking-tight text-slate-900">
+      <h1 className="mb-6 text-2xl font-extrabold tracking-tight text-stone-900">
         {t.checkout.title}
       </h1>
 
@@ -228,7 +228,7 @@ export default function CheckoutPage() {
           {/* 1. Delivery Address */}
           <Card padding="md">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-stone-900">
                 {t.checkout.addressSection}
               </h2>
               <Button variant="secondary" size="sm" onClick={openAddressModal}>
@@ -239,14 +239,14 @@ export default function CheckoutPage() {
             <div className="mt-3.5 flex items-start gap-3 rounded-2xl border border-surface-border bg-surface-canvas p-3.5">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
               <div className="space-y-1 text-sm">
-                <p className="font-bold text-slate-900">
+                <p className="font-bold text-stone-900">
                   {selectedAddress.label}
                 </p>
-                <p className="text-slate-700">{selectedAddress.addressText}</p>
+                <p className="text-stone-700">{selectedAddress.addressText}</p>
                 {(selectedAddress.entrance ||
                   selectedAddress.floor ||
                   selectedAddress.apartment) && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-stone-500">
                     {selectedAddress.entrance &&
                       `${t.address.entranceField}: ${selectedAddress.entrance} `}
                     {selectedAddress.floor &&
@@ -256,7 +256,7 @@ export default function CheckoutPage() {
                   </p>
                 )}
                 {selectedAddress.comment && (
-                  <p className="text-xs italic text-slate-500">
+                  <p className="text-xs italic text-stone-500">
                     “{selectedAddress.comment}”
                   </p>
                 )}
@@ -266,7 +266,7 @@ export default function CheckoutPage() {
 
           {/* 2. Delivery Slot */}
           <Card padding="md">
-            <h2 className="mb-3.5 text-base font-bold text-slate-900">
+            <h2 className="mb-3.5 text-base font-bold text-stone-900">
               {t.checkout.slotSection}
             </h2>
             <div className="grid gap-2.5">
@@ -287,14 +287,14 @@ export default function CheckoutPage() {
                     <Clock
                       className={cn(
                         'mt-0.5 h-5 w-5 shrink-0',
-                        active ? 'text-brand-600' : 'text-slate-400',
+                        active ? 'text-brand-600' : 'text-stone-400',
                       )}
                     />
                     <div className="flex-1">
-                      <p className="text-sm font-bold text-slate-900">
+                      <p className="text-sm font-bold text-stone-900">
                         {slot.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-0.5 text-xs text-stone-500">
                         {slot.desc}
                       </p>
                     </div>
@@ -309,10 +309,10 @@ export default function CheckoutPage() {
 
           {/* 3. Global Substitution Policy */}
           <Card padding="md">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-bold text-stone-900">
               {t.checkout.policySection}
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-stone-500">
               {t.checkout.policyDesc}
             </p>
             <div className="mt-3.5 grid gap-2">
@@ -325,7 +325,7 @@ export default function CheckoutPage() {
                       'flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-sm font-medium transition',
                       active
                         ? 'border-brand-600 bg-brand-50/50 text-brand-900'
-                        : 'border-surface-border bg-white text-slate-700 hover:bg-surface-canvas',
+                        : 'border-surface-border bg-white text-stone-700 hover:bg-surface-canvas',
                     )}
                   >
                     <input
@@ -344,7 +344,7 @@ export default function CheckoutPage() {
 
           {/* 4. Payment Method */}
           <Card padding="md">
-            <h2 className="mb-3.5 text-base font-bold text-slate-900">
+            <h2 className="mb-3.5 text-base font-bold text-stone-900">
               {t.checkout.paymentSection}
             </h2>
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -364,10 +364,10 @@ export default function CheckoutPage() {
                     <CheckCircle2 className="h-4 w-4 text-brand-600" />
                   )}
                 </div>
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-stone-900">
                   {t.checkout.cashOnDelivery}
                 </p>
-                <p className="text-xs text-slate-500">{t.checkout.cashDesc}</p>
+                <p className="text-xs text-stone-500">{t.checkout.cashDesc}</p>
               </button>
 
               <button
@@ -386,10 +386,10 @@ export default function CheckoutPage() {
                     <CheckCircle2 className="h-4 w-4 text-brand-600" />
                   )}
                 </div>
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-stone-900">
                   {t.checkout.cardOnDelivery}
                 </p>
-                <p className="text-xs text-slate-500">{t.checkout.cardDesc}</p>
+                <p className="text-xs text-stone-500">{t.checkout.cardDesc}</p>
               </button>
             </div>
           </Card>
@@ -406,14 +406,14 @@ export default function CheckoutPage() {
                 <p className="text-xs font-bold text-brand-700">
                   {branchSnapshot.chainName}
                 </p>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-stone-900">
                   {branchSnapshot.name}
                 </h3>
               </div>
             </div>
 
             <div className="mt-4">
-              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+              <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-stone-400">
                 {t.checkout.itemsSummary} ({items.length})
               </p>
               <div className="thin-scrollbar max-h-64 space-y-2.5 overflow-y-auto pr-1">
@@ -432,20 +432,20 @@ export default function CheckoutPage() {
                           <div className="flex items-center gap-1.5">
                             {item.kind === 'custom' && (
                               <Badge variant="accent" size="sm">
-                                <Sparkles className="h-3 w-3" />
+                                <PenLine className="h-3 w-3" />
                                 {t.cart.customTag}
                               </Badge>
                             )}
-                            <span className="font-bold text-slate-900">
+                            <span className="font-bold text-stone-900">
                               {title}
                             </span>
                           </div>
-                          <span className="mt-0.5 block text-[11px] text-slate-500">
+                          <span className="mt-0.5 block text-[11px] text-stone-500">
                             {item.requestedQty} {UNIT_LABELS[item.unit][locale]}
                             {item.note ? ` · ${item.note}` : ''}
                           </span>
                         </div>
-                        <span className="shrink-0 font-extrabold text-slate-900">
+                        <span className="shrink-0 font-extrabold text-stone-900">
                           {item.estimatedUnitPrice > 0
                             ? formatUzs(
                                 item.estimatedUnitPrice * item.requestedQty,
@@ -463,7 +463,7 @@ export default function CheckoutPage() {
                             e.target.value as SubstitutionPolicy,
                           )
                         }
-                        className="mt-2 w-full rounded-lg border border-surface-border bg-white px-2 py-1 text-[11px] text-slate-600 outline-none focus:border-brand-600"
+                        className="mt-2 w-full rounded-lg border border-surface-border bg-white px-2 py-1 text-[11px] text-stone-600 outline-none focus:border-brand-600"
                       >
                         {POLICIES.map((p) => (
                           <option key={p} value={p}>
@@ -478,29 +478,29 @@ export default function CheckoutPage() {
             </div>
 
             <div className="mt-4 space-y-2 border-t border-surface-border pt-4 text-sm">
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-stone-600">
                 <span>{t.cart.itemsSubtotal}</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-stone-800">
                   {formatUzs(totals.itemsSubtotal, locale)}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-stone-600">
                 <span>
                   {t.cart.serviceFee} ({pricingPolicy.serviceFeePercent}%)
                 </span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-stone-800">
                   {formatUzs(totals.serviceFee, locale)}
                 </span>
               </div>
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-stone-600">
                 <span>
                   {t.cart.deliveryFee} ({distanceKm.toFixed(1)} {t.stores.kmAway})
                 </span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-stone-800">
                   {formatUzs(totals.deliveryFee, locale)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-surface-border pt-2.5 text-base font-extrabold text-slate-900">
+              <div className="flex justify-between border-t border-surface-border pt-2.5 text-base font-extrabold text-stone-900">
                 <span>{t.cart.estimatedTotal}</span>
                 <span className="text-brand-700">
                   {formatUzs(totals.total, locale)}
@@ -508,7 +508,7 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <p className="mt-2.5 text-xs text-slate-500">{t.cart.finalNote}</p>
+            <p className="mt-2.5 text-xs text-stone-500">{t.cart.finalNote}</p>
 
             <Button
               variant="primary"

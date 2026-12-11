@@ -180,6 +180,7 @@ export class AdminService {
       },
       include: {
         branch: { include: { chain: true } },
+        shopper: { select: { fullName: true, phone: true } },
         _count: { select: { items: true } },
       },
       orderBy: { createdAt: 'desc' },

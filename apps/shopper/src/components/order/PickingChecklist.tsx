@@ -160,7 +160,7 @@ export function PickingChecklist({
       {/* Progress Card */}
       <Card padding="md" className="rounded-3xl">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-extrabold text-slate-900">
+          <p className="text-sm font-extrabold text-stone-900">
             <span className="text-brand-700 tabular-nums">
               {resolvedCount} / {items.length}
             </span>{' '}
@@ -180,7 +180,7 @@ export function PickingChecklist({
 
         {awaitingSubCount > 0 && (
           <div className="mt-3">
-            <Badge variant="warning" size="md" dot pulse>
+            <Badge variant="warning" size="md" dot>
               <Clock className="h-3.5 w-3.5" />
               <span>
                 {awaitingSubCount} {t('awaitingCustomerSub')}
@@ -224,7 +224,7 @@ export function PickingChecklist({
                   getAccessToken={getStoredAccessToken}
                   className="h-14 w-14 shrink-0 rounded-2xl"
                   fallback={
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-surface-border bg-surface-muted text-slate-400">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-surface-border bg-surface-muted text-stone-400">
                       <Package className="h-6 w-6" />
                     </div>
                   }
@@ -243,9 +243,6 @@ export function PickingChecklist({
                       dot={
                         item.status === OrderItemStatus.SUBSTITUTION_PROPOSED
                       }
-                      pulse={
-                        item.status === OrderItemStatus.SUBSTITUTION_PROPOSED
-                      }
                     >
                       {itemStatusLabel(item.status)}
                     </Badge>
@@ -253,18 +250,18 @@ export function PickingChecklist({
 
                   <h4
                     className={cn(
-                      'mt-1.5 text-sm font-extrabold text-slate-900',
-                      isNotFound && 'line-through text-slate-500',
+                      'mt-1.5 text-sm font-extrabold text-stone-900',
+                      isNotFound && 'line-through text-stone-500',
                     )}
                   >
                     {displayName}
                   </h4>
 
                   <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                    <span className="font-extrabold text-slate-900 tabular-nums">
+                    <span className="font-extrabold text-stone-900 tabular-nums">
                       {item.requestedQty} {unitLabel(item.unit)}
                     </span>
-                    <span className="text-slate-500 tabular-nums">
+                    <span className="text-stone-500 tabular-nums">
                       {t('estPriceLabel')}:{' '}
                       {formatUzs(item.estimatedUnitPrice, locale)}
                     </span>
@@ -335,7 +332,7 @@ export function PickingChecklist({
                       </p>
                     )}
                     {item.status === OrderItemStatus.SUBSTITUTION_PROPOSED && (
-                      <p className="mt-0.5 text-[11px] font-semibold text-amber-700 animate-pulse">
+                      <p className="mt-0.5 text-[11px] font-semibold text-amber-700">
                         {t('waitingCustomerReply')}
                       </p>
                     )}
@@ -498,7 +495,7 @@ export function PickingChecklist({
             />
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-stone-700">
                 {t('replacementPhotoLabel')}
               </label>
               <FileUploadButton

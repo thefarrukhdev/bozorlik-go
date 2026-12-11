@@ -188,6 +188,8 @@ export interface OrderSummaryDto {
   status: OrderStatus;
   customerId: string;
   shopperId: string | null;
+  /** Display name (or phone) of the assigned shopper; only set where the query loads it. */
+  shopperName?: string | null;
   storeBranchId: string;
   branchName: string;
   chainName: string;

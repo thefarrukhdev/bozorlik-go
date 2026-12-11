@@ -88,7 +88,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={toast.id}
             className={cn(
-              'pointer-events-auto flex items-start gap-2.5 rounded-2xl border px-3.5 py-3 text-sm font-medium shadow-elevated backdrop-blur-sm transition-all',
+              'pointer-events-auto flex items-start gap-2.5 rounded-2xl border px-3.5 py-3 text-sm font-medium shadow-elevated transition-all',
               VARIANT_CLASSES[toast.variant],
             )}
           >

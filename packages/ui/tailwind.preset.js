@@ -1,39 +1,88 @@
-/** @type {import('tailwindcss').Config} */
+/**
+ * BozorlikGo design tokens — "chek" (till receipt) direction.
+ *
+ * Paper + ink with a single pomegranate (anor) accent. Crisp 1px borders,
+ * small radii, no soft shadows. Numbers are set in a monospace face.
+ *
+ * Scale names (`brand`, `accent`, `surface`) are kept so existing class names
+ * keep resolving; their meaning changed:
+ *   brand   -> ink scale (primary actions, text emphasis)
+ *   accent  -> anor red (the only colour; CTAs and live/attention states)
+ *   surface -> paper
+ *
+ * @type {import('tailwindcss').Config}
+ */
 module.exports = {
   theme: {
     extend: {
       colors: {
         brand: {
-          50: '#ECFDF5',
-          100: '#D1FAE5',
-          200: '#A7F3D0',
-          500: '#10B981',
-          600: '#059669',
-          700: '#0F5132',
-          800: '#0B3B24',
-          900: '#062818',
+          50: '#F1F0EA',
+          100: '#E6E4DB',
+          200: '#D2CFC3',
+          500: '#6B6A63',
+          600: '#33342F',
+          700: '#0B0C0F',
+          800: '#1C1D21',
+          900: '#000000',
         },
         accent: {
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          400: '#FB923C',
-          500: '#F97316',
-          600: '#EA580C',
+          50: '#FDF1EE',
+          100: '#FADCD5',
+          400: '#E4573D',
+          500: '#D23A1E',
+          600: '#B02E16',
         },
         surface: {
-          canvas: '#FAF9F6',
-          card: '#FFFFFF',
-          muted: '#F3F1EC',
-          border: '#E7E5E4',
+          canvas: '#F6F5F1',
+          card: '#FCFBF8',
+          muted: '#EEEDE7',
+          border: '#DDDACF',
         },
       },
-      boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.04)',
-        elevated: '0 10px 30px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
+      fontFamily: {
+        sans: [
+          'var(--font-sans)',
+          'Onest',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
+        mono: [
+          'var(--font-mono)',
+          'JetBrains Mono',
+          'ui-monospace',
+          'SFMono-Regular',
+          'monospace',
+        ],
+        serif: [
+          'var(--font-serif)',
+          'Cormorant Garamond',
+          'ui-serif',
+          'Georgia',
+          'serif',
+        ],
       },
+      // No soft glows: depth comes from 1px borders. `elevated` is reserved
+      // for overlays (modals, drawers) that must separate from the page.
+      boxShadow: {
+        xs: 'none',
+        sm: 'none',
+        DEFAULT: 'none',
+        md: 'none',
+        card: 'none',
+        elevated: '0 12px 32px -16px rgba(11, 12, 15, 0.35)',
+      },
+      // Small, uniform radii. Overriding the large steps keeps every existing
+      // `rounded-2xl` / `rounded-3xl` usage on-brand without touching callers.
       borderRadius: {
-        '2xl': '1rem',
-        '3xl': '1.5rem',
+        sm: '2px',
+        DEFAULT: '3px',
+        md: '4px',
+        lg: '4px',
+        xl: '5px',
+        '2xl': '6px',
+        '3xl': '8px',
       },
     },
   },

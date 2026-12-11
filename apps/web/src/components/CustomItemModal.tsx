@@ -123,7 +123,7 @@ export function CustomItemModal({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               {t.customItem.unitLabel}
             </label>
             <div className="grid grid-cols-3 gap-1.5">
@@ -141,7 +141,7 @@ export function CustomItemModal({
                     'rounded-xl border py-2 text-xs font-semibold transition cursor-pointer',
                     unit === u
                       ? 'border-brand-600 bg-brand-600 text-white shadow-sm'
-                      : 'border-surface-border bg-white text-slate-700 hover:bg-surface-canvas',
+                      : 'border-surface-border bg-white text-stone-700 hover:bg-surface-canvas',
                   )}
                 >
                   {UNIT_LABELS[u][locale]}
@@ -151,7 +151,7 @@ export function CustomItemModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               {t.customItem.qtyLabel}
             </label>
             <div className="flex items-center justify-between rounded-xl border border-surface-border bg-surface-canvas p-1">
@@ -162,12 +162,12 @@ export function CustomItemModal({
                     Math.max(step, Math.round((q - step) * 100) / 100),
                   )
                 }
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-700 shadow-sm transition hover:bg-surface-muted cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-stone-700 shadow-sm transition hover:bg-surface-muted cursor-pointer"
                 aria-label="Decrease quantity"
               >
                 <Minus className="h-4 w-4" />
               </button>
-              <span className="text-sm font-bold text-slate-900">
+              <span className="text-sm font-bold text-stone-900">
                 {requestedQty} {UNIT_LABELS[unit][locale]}
               </span>
               <button
@@ -196,7 +196,7 @@ export function CustomItemModal({
         />
 
         <div className="space-y-1.5">
-          <label className="block text-xs font-semibold text-slate-700">
+          <label className="block text-xs font-semibold text-stone-700">
             {t.customItem.policyLabel}
           </label>
           <div className="space-y-1.5">
@@ -207,7 +207,7 @@ export function CustomItemModal({
                   'flex cursor-pointer items-center gap-2.5 rounded-xl border px-3 py-2 text-xs font-medium transition',
                   substitutionPolicy === p
                     ? 'border-brand-600 bg-brand-50 text-brand-900'
-                    : 'border-surface-border bg-white text-slate-700 hover:bg-surface-canvas',
+                    : 'border-surface-border bg-white text-stone-700 hover:bg-surface-canvas',
                 )}
               >
                 <input

@@ -106,7 +106,7 @@ export function AppShell({
   return (
     <div className="mx-auto min-h-screen max-w-md border-x border-surface-border bg-surface-canvas pb-24 shadow-card">
       {/* Sticky Fresh Craft Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-surface-border bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-surface-border bg-surface-canvas">
         <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
           <Link href="/" className="min-w-0 shrink-0">
             <BrandLogo panelLabel="Shopper" size="sm" />
@@ -123,7 +123,7 @@ export function AppShell({
                   'inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-bold ring-1 ring-inset transition-all active:scale-95 cursor-pointer',
                   profile.isOnline
                     ? 'bg-brand-700 text-white ring-brand-800/30 shadow-sm hover:bg-brand-800'
-                    : 'bg-surface-muted text-slate-700 ring-surface-border hover:bg-stone-200/80',
+                    : 'bg-surface-muted text-stone-700 ring-surface-border hover:bg-stone-200/80',
                 )}
               >
                 {togglingShift ? (
@@ -136,7 +136,7 @@ export function AppShell({
                     <span
                       className={cn(
                         'relative inline-flex h-2 w-2 rounded-full',
-                        profile.isOnline ? 'bg-emerald-300' : 'bg-slate-400',
+                        profile.isOnline ? 'bg-emerald-300' : 'bg-stone-400',
                       )}
                     />
                   </span>
@@ -153,7 +153,7 @@ export function AppShell({
 
         {(title || isApproved) && (
           <div className="flex items-center justify-between gap-2 border-t border-surface-border/70 bg-surface-canvas/85 px-4 py-1.5 text-[11px]">
-            <span className="truncate font-bold text-slate-700">
+            <span className="truncate font-bold text-stone-700">
               {title || t('appName')}
             </span>
             {isApproved && (
@@ -167,8 +167,8 @@ export function AppShell({
                   className={cn(
                     'h-1.5 w-1.5 rounded-full',
                     isConnected
-                      ? 'bg-brand-500 animate-pulse'
-                      : 'bg-amber-500 animate-pulse',
+                      ? 'bg-brand-500'
+                      : 'bg-amber-500',
                   )}
                 />
                 {isConnected ? t('liveConnected') : t('reconnecting')}
@@ -183,7 +183,7 @@ export function AppShell({
 
       {/* Sticky Bottom Navigation */}
       {!hideBottomNav && (
-        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-surface-border bg-white/95 shadow-[0_-4px_20px_rgba(15,23,42,0.05)] backdrop-blur-md">
+        <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 mx-auto max-w-md border-t border-surface-border bg-surface-canvas shadow-[0_-4px_20px_rgba(15,23,42,0.05)]">
           <div className="grid grid-cols-4 px-2 pt-1.5 pb-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -195,7 +195,7 @@ export function AppShell({
                     'relative flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-bold transition-all active:scale-95',
                     item.isActive
                       ? 'text-brand-700'
-                      : 'text-slate-500 hover:text-slate-800',
+                      : 'text-stone-500 hover:text-stone-800',
                   )}
                 >
                   {item.isActive && (

@@ -71,10 +71,10 @@ export default function ProfilePage() {
                 <UserIcon className="h-7 w-7" />
               </div>
               <div className="min-w-0">
-                <h2 className="truncate text-lg font-extrabold text-slate-900">
+                <h2 className="truncate text-lg font-extrabold text-stone-900">
                   {user.fullName || 'Shopper'}
                 </h2>
-                <p className="mt-0.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-slate-500">
+                <p className="mt-0.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-stone-500">
                   <Phone className="h-3.5 w-3.5" />
                   {formatPhoneDisplay(user.phone)}
                 </p>
@@ -89,7 +89,6 @@ export default function ProfilePage() {
                   profile.status === ShopperVerificationStatus.PENDING ||
                   profile.status === ShopperVerificationStatus.APPROVED
                 }
-                pulse={profile.status === ShopperVerificationStatus.PENDING}
               >
                 {verificationLabel(profile.status)}
               </Badge>
@@ -99,29 +98,29 @@ export default function ProfilePage() {
           {profile && (
             <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl border border-surface-border bg-surface-canvas p-3">
               <div className="text-center">
-                <p className="text-[11px] font-semibold text-slate-500">
+                <p className="text-[11px] font-semibold text-stone-500">
                   {t('ratingLabel')}
                 </p>
-                <p className="mt-0.5 flex items-center justify-center gap-1 text-sm font-extrabold text-slate-900 tabular-nums">
+                <p className="mt-0.5 flex items-center justify-center gap-1 text-sm font-extrabold text-stone-900 tabular-nums">
                   <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                   {profile.ratingAvg > 0 ? profile.ratingAvg.toFixed(1) : '5.0'}
                 </p>
               </div>
 
               <div className="border-x border-surface-border text-center">
-                <p className="text-[11px] font-semibold text-slate-500">
+                <p className="text-[11px] font-semibold text-stone-500">
                   {t('ordersCompletedLabel')}
                 </p>
-                <p className="mt-0.5 text-sm font-extrabold text-slate-900 tabular-nums">
+                <p className="mt-0.5 text-sm font-extrabold text-stone-900 tabular-nums">
                   {profile.completedOrdersCount}
                 </p>
               </div>
 
               <div className="text-center">
-                <p className="text-[11px] font-semibold text-slate-500">
+                <p className="text-[11px] font-semibold text-stone-500">
                   {t('vehicleTypeLabel')}
                 </p>
-                <p className="mt-0.5 flex items-center justify-center gap-1 text-xs font-extrabold text-slate-900">
+                <p className="mt-0.5 flex items-center justify-center gap-1 text-xs font-extrabold text-stone-900">
                   <VehicleIcon className="h-3.5 w-3.5 text-brand-700" />
                   <span className="truncate">
                     {vehicleLabel(profile.vehicleType)}
@@ -145,11 +144,11 @@ export default function ProfilePage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
                 <ClipboardList className="h-5 w-5" />
               </div>
-              <span className="text-sm font-bold text-slate-900">
+              <span className="text-sm font-bold text-stone-900">
                 {t('viewHistoryLink')}
               </span>
             </div>
-            <ChevronRight className="h-5 w-5 text-slate-400" />
+            <ChevronRight className="h-5 w-5 text-stone-400" />
           </Link>
 
           <Link
@@ -161,7 +160,7 @@ export default function ProfilePage() {
                 <Wallet className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-slate-900">
+                <p className="text-sm font-bold text-stone-900">
                   {t('viewEarningsLink')}
                 </p>
                 {profile && (
@@ -171,7 +170,7 @@ export default function ProfilePage() {
                 )}
               </div>
             </div>
-            <ChevronRight className="h-5 w-5 text-slate-400" />
+            <ChevronRight className="h-5 w-5 text-stone-400" />
           </Link>
 
           <Link
@@ -182,17 +181,17 @@ export default function ProfilePage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
                 <FileCheck2 className="h-5 w-5" />
               </div>
-              <span className="text-sm font-bold text-slate-900">
+              <span className="text-sm font-bold text-stone-900">
                 {t('viewOnboardingLink')}
               </span>
             </div>
-            <ChevronRight className="h-5 w-5 text-slate-400" />
+            <ChevronRight className="h-5 w-5 text-stone-400" />
           </Link>
         </Card>
 
         {/* Language Selector Card */}
         <Card padding="md" className="rounded-3xl">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-500">
             <Globe className="h-4 w-4 text-brand-700" />
             <span>{t('languageLabel')}</span>
           </div>
@@ -205,7 +204,7 @@ export default function ProfilePage() {
                 'h-11 rounded-2xl border-2 text-sm font-extrabold transition cursor-pointer',
                 locale === 'uz'
                   ? 'border-brand-700 bg-brand-50 text-brand-800'
-                  : 'border-surface-border bg-white text-slate-600 hover:bg-surface-canvas',
+                  : 'border-surface-border bg-white text-stone-600 hover:bg-surface-canvas',
               )}
             >
               O‘zbekcha
@@ -217,7 +216,7 @@ export default function ProfilePage() {
                 'h-11 rounded-2xl border-2 text-sm font-extrabold transition cursor-pointer',
                 locale === 'ru'
                   ? 'border-brand-700 bg-brand-50 text-brand-800'
-                  : 'border-surface-border bg-white text-slate-600 hover:bg-surface-canvas',
+                  : 'border-surface-border bg-white text-stone-600 hover:bg-surface-canvas',
               )}
             >
               Русский

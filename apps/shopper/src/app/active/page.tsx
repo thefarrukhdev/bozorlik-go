@@ -88,7 +88,7 @@ export default function ActiveOrdersPage() {
               'flex h-10 items-center justify-center gap-2 rounded-xl text-xs font-extrabold transition cursor-pointer',
               tab === 'active'
                 ? 'bg-brand-700 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-surface-muted',
+                : 'text-stone-600 hover:bg-surface-muted',
             )}
           >
             <span>{t('activeTab')}</span>
@@ -97,7 +97,7 @@ export default function ActiveOrdersPage() {
                 'rounded-full px-1.5 py-0.5 text-[10px] tabular-nums',
                 tab === 'active'
                   ? 'bg-white/20 text-white'
-                  : 'bg-surface-muted text-slate-700',
+                  : 'bg-surface-muted text-stone-700',
               )}
             >
               {activeOrders.length}
@@ -111,7 +111,7 @@ export default function ActiveOrdersPage() {
               'flex h-10 items-center justify-center gap-2 rounded-xl text-xs font-extrabold transition cursor-pointer',
               tab === 'history'
                 ? 'bg-brand-900 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-surface-muted',
+                : 'text-stone-600 hover:bg-surface-muted',
             )}
           >
             <span>{t('historyTab')}</span>
@@ -120,7 +120,7 @@ export default function ActiveOrdersPage() {
                 'rounded-full px-1.5 py-0.5 text-[10px] tabular-nums',
                 tab === 'history'
                   ? 'bg-white/20 text-white'
-                  : 'bg-surface-muted text-slate-700',
+                  : 'bg-surface-muted text-stone-700',
               )}
             >
               {historyOrders.length}
@@ -173,7 +173,7 @@ export default function ActiveOrdersPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-slate-500">
+                        <span className="font-mono text-xs font-bold text-stone-500">
                           #{order.orderNumber}
                         </span>
                         <OrderStatusBadge
@@ -181,7 +181,7 @@ export default function ActiveOrdersPage() {
                           locale={locale}
                         />
                       </div>
-                      <p className="mt-1.5 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+                      <p className="mt-1.5 flex items-center gap-1.5 text-sm font-extrabold text-stone-900">
                         <Store className="h-4 w-4 shrink-0 text-brand-700" />
                         <span className="truncate">
                           {order.chainName} — {order.branchName}
@@ -197,13 +197,13 @@ export default function ActiveOrdersPage() {
                     </Badge>
                   </div>
 
-                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-slate-600">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <div className="mt-2.5 flex items-center gap-1.5 text-xs text-stone-600">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-stone-400" />
                     <span className="truncate">{order.addressText}</span>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between border-t border-surface-border pt-3 text-xs">
-                    <div className="flex items-center gap-3 text-slate-500">
+                    <div className="flex items-center gap-3 text-stone-500">
                       <span className="inline-flex items-center gap-1 font-semibold">
                         <Package className="h-3.5 w-3.5" />
                         {order.itemsCount} {t('itemsUnitShort')}
@@ -220,7 +220,7 @@ export default function ActiveOrdersPage() {
                         <ArrowRight className="h-4 w-4" />
                       </span>
                     ) : (
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-[11px] font-medium text-stone-400">
                         {formatDateTime(order.updatedAt, locale)}
                       </span>
                     )}

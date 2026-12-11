@@ -8,8 +8,8 @@
 
 html,
 body {
-  background-color: #faf9f6;
-  color: #0f172a;
+  background-color: #F6F5F1;
+  color: #0B0C0F;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -52,10 +52,38 @@ body {
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
-  border-radius: 9999px;
+  background: #CFCCC0;
+  border-radius: 0;
 }
 
 .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #9A978B;
+}
+
+/* Till-receipt motif: torn lower edge. The colour must match the receipt
+   background (--receipt-paper). */
+.receipt {
+  --receipt-paper: #fcfbf8;
+  position: relative;
+  background: var(--receipt-paper);
+  margin-bottom: 8px;
+}
+
+.receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background:
+    linear-gradient(135deg, var(--receipt-paper) 25%, transparent 25%) -4px 0,
+    linear-gradient(225deg, var(--receipt-paper) 25%, transparent 25%) -4px 0;
+  background-size: 8px 8px;
+}
+
+/* Numbers align in columns everywhere prices are listed. */
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }

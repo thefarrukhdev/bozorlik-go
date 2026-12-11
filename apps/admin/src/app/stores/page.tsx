@@ -169,10 +169,10 @@ export default function StoresPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
             {t('storesTitle')}
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {t('storesSubtitle')}
           </p>
         </div>
@@ -202,7 +202,7 @@ export default function StoresPage() {
       {/* Store Chains */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-stone-500">
             {t('chainsSection')} ({chains.length})
           </h2>
           {chainFilter !== 'ALL' ? (
@@ -217,7 +217,7 @@ export default function StoresPage() {
         </div>
 
         {chainsQuery.isLoading ? (
-          <div className="py-6 text-xs text-slate-400">{t('loading')}</div>
+          <div className="py-6 text-xs text-stone-400">{t('loading')}</div>
         ) : chains.length === 0 ? (
           <EmptyState
             icon={<Store className="h-5 w-5" />}
@@ -272,10 +272,10 @@ export default function StoresPage() {
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-sm font-bold text-slate-900">
+                    <div className="truncate text-sm font-bold text-stone-900">
                       {chain.name}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-[11px] text-slate-500">
+                    <div className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-[11px] text-stone-500">
                       <span className="truncate">{chain.slug}</span>
                       <span>·</span>
                       <Badge variant="neutral">{count}</Badge>
@@ -291,7 +291,7 @@ export default function StoresPage() {
       {/* Store Branches Table */}
       <Card className="overflow-hidden">
         <CardHeader className="py-3.5">
-          <CardTitle className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <CardTitle className="flex items-center gap-2 text-sm font-bold text-stone-900">
             <Store className="h-4 w-4 text-brand-700" />
             <span>
               {t('branchesSection')} ({filteredBranches.length})
@@ -300,7 +300,7 @@ export default function StoresPage() {
         </CardHeader>
 
         {branchesQuery.isLoading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-400">
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-stone-400">
             <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
             <span>{t('loading')}</span>
           </div>
@@ -318,7 +318,7 @@ export default function StoresPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+              <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">{t('branchName')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('branchChain')}</th>
@@ -335,15 +335,15 @@ export default function StoresPage() {
                     className="transition-colors hover:bg-surface-canvas/70"
                   >
                     <td className="px-4 py-3">
-                      <div className="font-bold text-slate-900">{branch.name}</div>
+                      <div className="font-bold text-stone-900">{branch.name}</div>
                       {branch.productCount !== undefined ? (
-                        <div className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
+                        <div className="mt-0.5 text-[11px] text-stone-400 tabular-nums">
                           {branch.productCount} SKU
                         </div>
                       ) : null}
                     </td>
                     <td className="px-3 py-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-canvas px-2.5 py-0.5 font-semibold text-slate-800">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-canvas px-2.5 py-0.5 font-semibold text-stone-800">
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{
@@ -354,17 +354,17 @@ export default function StoresPage() {
                       </span>
                     </td>
                     <td className="px-3 py-3">
-                      <div className="flex max-w-xs items-start gap-1 text-slate-700">
+                      <div className="flex max-w-xs items-start gap-1 text-stone-700">
                         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700" />
                         <span>{branch.addressText}</span>
                       </div>
-                      <div className="mt-0.5 pl-4 font-mono text-[11px] text-slate-400">
+                      <div className="mt-0.5 pl-4 font-mono text-[11px] text-stone-400">
                         {branch.lat.toFixed(5)}, {branch.lng.toFixed(5)}
                       </div>
                     </td>
-                    <td className="whitespace-nowrap px-3 py-3 text-slate-600">
+                    <td className="whitespace-nowrap px-3 py-3 text-stone-600">
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5 text-slate-400" />
+                        <Clock className="h-3.5 w-3.5 text-stone-400" />
                         {branch.workingHours}
                       </span>
                     </td>
@@ -472,7 +472,7 @@ export default function StoresPage() {
             />
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-stone-700">
                 {t('chainColor')}
               </label>
               <div className="flex items-center gap-2">
@@ -493,7 +493,7 @@ export default function StoresPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               {t('chainLogoUrl')}
             </label>
             <div className="flex items-center gap-2">
@@ -505,7 +505,7 @@ export default function StoresPage() {
                   placeholder="/uploads/..."
                 />
               </div>
-              <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-surface-border bg-surface-canvas px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-surface-muted">
+              <label className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-surface-border bg-surface-canvas px-3 text-xs font-semibold text-stone-700 transition-colors hover:bg-surface-muted">
                 {uploadLogoMutation.isPending ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
@@ -642,7 +642,7 @@ export default function StoresPage() {
               onChange={(e) => setBranchActive(e.target.checked)}
               className="h-4 w-4 rounded border-surface-border text-brand-700 focus:ring-brand-500"
             />
-            <span className="font-semibold text-slate-800">{t('branchActive')}</span>
+            <span className="font-semibold text-stone-800">{t('branchActive')}</span>
           </label>
         </form>
       </Modal>

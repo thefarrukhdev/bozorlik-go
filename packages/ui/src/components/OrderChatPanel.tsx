@@ -109,7 +109,7 @@ export function OrderChatPanel({
       )}
     >
       {title ? (
-        <div className="border-b border-surface-border bg-surface-canvas px-4 py-3 text-sm font-bold text-slate-900">
+        <div className="border-b border-surface-border bg-surface-canvas px-4 py-3 text-sm font-bold text-stone-900">
           {title}
         </div>
       ) : null}
@@ -122,7 +122,7 @@ export function OrderChatPanel({
         )}
       >
         {messages.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-center text-xs text-slate-400">
+          <div className="flex h-full items-center justify-center text-center text-xs text-stone-400">
             {locale === 'ru'
               ? 'Пока нет сообщений. Напишите по заказу или отправьте фото.'
               : 'Hozircha xabarlar yo‘q. Buyurtma bo‘yicha yozing yoki rasm yuboring.'}
@@ -144,7 +144,7 @@ export function OrderChatPanel({
                   isMine ? 'ml-auto items-end' : 'mr-auto items-start',
                 )}
               >
-                <span className="mb-1 text-[10px] font-semibold text-slate-500">
+                <span className="mb-1 text-[10px] font-semibold text-stone-500">
                   {msg.senderName || roleLabel} · {roleLabel} · {time}
                 </span>
                 <div
@@ -152,7 +152,7 @@ export function OrderChatPanel({
                     'rounded-2xl px-3.5 py-2.5 text-sm shadow-sm space-y-2',
                     isMine
                       ? 'rounded-tr-sm bg-brand-700 text-white'
-                      : 'rounded-tl-sm border border-surface-border bg-white text-slate-800',
+                      : 'rounded-tl-sm border border-surface-border bg-white text-stone-800',
                   )}
                 >
                   {msg.imageUrl ? (
@@ -190,7 +190,7 @@ export function OrderChatPanel({
           <button
             type="button"
             onClick={() => setPendingImageUrl(null)}
-            className="rounded-lg p-1 text-slate-500 hover:bg-white cursor-pointer"
+            className="rounded-lg p-1 text-stone-500 hover:bg-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -223,7 +223,7 @@ export function OrderChatPanel({
               type="button"
               disabled={disabled || uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-surface-border text-slate-600 hover:bg-surface-muted disabled:opacity-50 cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-surface-border text-stone-600 hover:bg-surface-muted disabled:opacity-50 cursor-pointer"
               title={locale === 'ru' ? 'Прикрепить фото' : 'Rasm biriktirish'}
             >
               {uploading ? (
@@ -243,7 +243,7 @@ export function OrderChatPanel({
           placeholder={
             locale === 'ru' ? 'Написать сообщение...' : 'Xabar yozing...'
           }
-          className="h-10 flex-1 rounded-xl border border-surface-border bg-surface-canvas px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:bg-white focus:outline-none"
+          className="h-10 flex-1 rounded-xl border border-surface-border bg-surface-canvas px-3.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-brand-600 focus:bg-white focus:outline-none"
         />
 
         <button

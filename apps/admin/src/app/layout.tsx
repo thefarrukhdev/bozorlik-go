@@ -1,18 +1,26 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Cormorant_Garamond, JetBrains_Mono, Onest } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers';
 import { AdminShell } from '@/components/admin-shell';
 
-const inter = Inter({
+const onest = Onest({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-inter',
+  variable: '--font-sans',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-mono',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -28,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uz" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="uz" className={`${onest.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}>
       <body className="font-sans antialiased">
         <Providers>
           <AdminShell>{children}</AdminShell>

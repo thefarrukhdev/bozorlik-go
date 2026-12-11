@@ -58,7 +58,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-canvas">
         <BrandLogo panelLabel="Admin" size="lg" />
-        <div className="flex items-center gap-2 text-slate-500">
+        <div className="flex items-center gap-2 text-stone-500">
           <Loader2 className="h-5 w-5 animate-spin text-brand-700" />
           <span className="text-sm font-medium">{t('loading')}</span>
         </div>
@@ -81,7 +81,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const activeNav = NAV_ITEMS.find((item) => isNavActive(item)) ?? NAV_ITEMS[0];
 
   const sidebarContent = (
-    <div className="flex h-full select-none flex-col border-r border-brand-800/70 bg-[#062818] text-emerald-50">
+    <div className="flex h-full select-none flex-col border-r border-brand-800 bg-brand-700 text-stone-100">
       <div className="p-3.5 pb-2">
         <div className="flex items-center justify-between gap-2 rounded-2xl bg-surface-canvas px-3 py-2.5 shadow-sm ring-1 ring-white/10">
           <Link
@@ -94,7 +94,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-1 text-slate-500 hover:bg-surface-muted hover:text-slate-900 lg:hidden cursor-pointer"
+            className="rounded-lg p-1 text-stone-500 hover:bg-surface-muted hover:text-stone-900 lg:hidden cursor-pointer"
             aria-label={t('close')}
           >
             <X className="h-4 w-4" />
@@ -114,15 +114,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               className={cn(
                 'flex items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-all',
                 active
-                  ? 'bg-brand-700 text-white shadow-sm ring-1 ring-brand-500/40'
-                  : 'text-emerald-100/75 hover:bg-brand-800/75 hover:text-white',
+                  ? 'bg-stone-800 text-white'
+                  : 'text-stone-300 hover:bg-brand-800 hover:text-white',
               )}
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <Icon
                   className={cn(
                     'h-4 w-4 shrink-0',
-                    active ? 'text-brand-200' : 'text-emerald-300/60',
+                    active ? 'text-accent-400' : 'text-stone-400',
                   )}
                 />
                 <span className="truncate">{t(item.labelKey)}</span>
@@ -143,7 +143,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <div className="space-y-2.5 border-t border-brand-800/80 p-3">
-        <div className="rounded-2xl border border-brand-700/60 bg-brand-800/70 px-3 py-2.5">
+        <div className="rounded-xl border border-stone-700 bg-brand-800 px-3 py-2.5">
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="truncate text-xs font-semibold text-white">
               {user.fullName || user.phone}
@@ -160,7 +160,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               {user.role}
             </span>
           </div>
-          <div className="font-mono text-[11px] text-emerald-200/70">
+          <div className="font-mono text-[11px] text-stone-300">
             {user.phone}
           </div>
         </div>
@@ -168,7 +168,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={logout}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-700/70 bg-brand-800/40 px-3 py-2 text-xs font-semibold text-emerald-100/85 transition-colors hover:border-rose-500/50 hover:bg-rose-950/60 hover:text-rose-100 cursor-pointer"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-brand-700/70 bg-brand-800/40 px-3 py-2 text-xs font-semibold text-stone-300 transition-colors hover:border-rose-500/50 hover:bg-rose-950/60 hover:text-rose-100 cursor-pointer"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>{t('logout')}</span>
@@ -188,7 +188,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-stone-950/60"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 h-full w-64 max-w-[82vw] shadow-2xl">
@@ -199,12 +199,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-surface-border bg-white/90 px-4 backdrop-blur-md lg:px-6">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-surface-border bg-surface-canvas px-4 lg:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-xl border border-surface-border bg-white p-1.5 text-slate-700 hover:bg-surface-muted lg:hidden cursor-pointer"
+              className="rounded-xl border border-surface-border bg-white p-1.5 text-stone-700 hover:bg-surface-muted lg:hidden cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -214,9 +214,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <BrandLogo panelLabel="Admin" size="sm" />
             </div>
 
-            <div className="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
-              <span className="font-semibold text-slate-800">{t('brandName')}</span>
-              <span className="text-slate-300">/</span>
+            <div className="hidden items-center gap-2 text-xs text-stone-500 sm:flex">
+              <span className="font-semibold text-stone-800">{t('brandName')}</span>
+              <span className="text-stone-300">/</span>
               <span className="truncate font-medium text-brand-700">
                 {t(activeNav.labelKey)}
               </span>
@@ -228,7 +228,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               variant={isConnected ? 'success' : 'warning'}
               size="md"
               dot
-              pulse={isConnected}
             >
               {isConnected ? t('socketLive') : t('socketReconnecting')}
             </Badge>

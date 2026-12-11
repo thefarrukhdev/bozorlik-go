@@ -166,10 +166,10 @@ export default function FinancePage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
             {t('financeTitle')}
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">
             {t('financeSubtitle')}
           </p>
         </div>
@@ -199,7 +199,7 @@ export default function FinancePage() {
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader className="py-3.5">
-            <CardTitle className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <CardTitle className="flex items-center gap-2 text-sm font-bold text-stone-900">
               <SlidersHorizontal className="h-4 w-4 text-brand-700" />
               <span>{t('pricingCardTitle')}</span>
             </CardTitle>
@@ -219,7 +219,7 @@ export default function FinancePage() {
             ) : null}
 
             {pricingQuery.isLoading ? (
-              <div className="flex items-center justify-center gap-2 py-10 text-xs text-slate-400">
+              <div className="flex items-center justify-center gap-2 py-10 text-xs text-stone-400">
                 <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
                 <span>{t('loading')}</span>
               </div>
@@ -293,7 +293,7 @@ export default function FinancePage() {
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <label className="text-xs font-semibold text-slate-700">
+                      <label className="text-xs font-semibold text-stone-700">
                         {t('freeDeliveryThreshold')}
                       </label>
                       <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs">
@@ -304,7 +304,7 @@ export default function FinancePage() {
                           onChange={(e) => setFreeThresholdEnabled(e.target.checked)}
                           className="h-3.5 w-3.5 rounded border-surface-border text-brand-700"
                         />
-                        <span className="text-[11px] font-medium text-slate-500">
+                        <span className="text-[11px] font-medium text-stone-500">
                           {freeThresholdEnabled ? t('active') : t('freeDeliveryDisabled')}
                         </span>
                       </label>
@@ -351,7 +351,7 @@ export default function FinancePage() {
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
-              <label className="mb-1 block font-medium text-emerald-200/80">
+              <label className="mb-1 block font-medium text-stone-300">
                 {t('simSubtotal')}
               </label>
               <input
@@ -364,7 +364,7 @@ export default function FinancePage() {
               />
             </div>
             <div>
-              <label className="mb-1 block font-medium text-emerald-200/80">
+              <label className="mb-1 block font-medium text-stone-300">
                 {t('simDistance')}
               </label>
               <input
@@ -379,19 +379,19 @@ export default function FinancePage() {
           </div>
 
           <div className="space-y-2 border-t border-brand-800 pt-3 text-xs tabular-nums">
-            <div className="flex justify-between text-emerald-200/75">
+            <div className="flex justify-between text-stone-300">
               <span>{t('estimatedItems')}:</span>
               <span className="font-semibold text-white">
                 {formatUzs(simulated.itemsSubtotal, locale)}
               </span>
             </div>
-            <div className="flex justify-between text-emerald-200/75">
+            <div className="flex justify-between text-stone-300">
               <span>{t('serviceFee')}:</span>
               <span className="font-semibold text-white">
                 {formatUzs(simulated.serviceFee, locale)}
               </span>
             </div>
-            <div className="flex justify-between text-emerald-200/75">
+            <div className="flex justify-between text-stone-300">
               <span>{t('deliveryFee')}:</span>
               <span className="font-semibold text-white">
                 {formatUzs(simulated.deliveryFee, locale)}
@@ -422,7 +422,7 @@ export default function FinancePage() {
       {/* Ledger Audit Log */}
       <Card className="overflow-hidden">
         <CardHeader className="flex-wrap gap-3 py-3.5">
-          <CardTitle className="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <CardTitle className="flex items-center gap-2 text-sm font-bold text-stone-900">
             <Wallet className="h-4 w-4 text-brand-700" />
             <span>
               {t('ledgerCardTitle')} ({filteredLedger.length})
@@ -451,7 +451,7 @@ export default function FinancePage() {
                     'rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold transition-all cursor-pointer',
                     ledgerType === type
                       ? 'border-brand-700 bg-brand-700 text-white shadow-xs'
-                      : 'border-surface-border bg-surface-canvas text-slate-600 hover:bg-surface-muted',
+                      : 'border-surface-border bg-surface-canvas text-stone-600 hover:bg-surface-muted',
                   )}
                 >
                   {type === 'ALL'
@@ -469,7 +469,7 @@ export default function FinancePage() {
             <span>{t('operatorLedgerReadOnly')}</span>
           </div>
         ) : ledgerQuery.isLoading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-400">
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-stone-400">
             <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
             <span>{t('loading')}</span>
           </div>
@@ -487,7 +487,7 @@ export default function FinancePage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+              <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">{t('ledgerDateCol')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('ledgerTypeCol')}</th>
@@ -505,7 +505,7 @@ export default function FinancePage() {
                       key={tx.id}
                       className="transition-colors hover:bg-surface-canvas/70"
                     >
-                      <td className="whitespace-nowrap px-4 py-3 text-slate-500 tabular-nums">
+                      <td className="whitespace-nowrap px-4 py-3 text-stone-500 tabular-nums">
                         {formatDateTime(tx.createdAt, locale)}
                       </td>
                       <td className="px-3 py-3">
@@ -520,10 +520,10 @@ export default function FinancePage() {
                             #{tx.orderNumber || tx.orderId.slice(0, 8)}
                           </Link>
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-stone-400">—</span>
                         )}
                       </td>
-                      <td className="px-3 py-3 font-semibold text-slate-800">
+                      <td className="px-3 py-3 font-semibold text-stone-800">
                         {tx.shopperName || `${tx.shopperId.slice(0, 8)}…`}
                       </td>
                       <td
@@ -534,7 +534,7 @@ export default function FinancePage() {
                         {tx.amount >= 0 ? '+' : ''}
                         {formatUzs(tx.amount, locale)}
                       </td>
-                      <td className="px-4 py-3 text-slate-600">{tx.description}</td>
+                      <td className="px-4 py-3 text-stone-600">{tx.description}</td>
                     </tr>
                   );
                 })}

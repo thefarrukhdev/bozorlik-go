@@ -41,7 +41,7 @@ import {
   Package,
   Phone,
   Receipt,
-  Sparkles,
+  PenLine,
   Star,
   Store,
   User,
@@ -268,7 +268,7 @@ export default function OrderTrackingPage() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/orders"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-brand-700"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 transition hover:text-brand-700"
         >
           <ArrowLeft className="h-4 w-4" />
           {t.tracking.backToOrders}
@@ -279,7 +279,6 @@ export default function OrderTrackingPage() {
             variant={socketConnected ? 'brand' : 'neutral'}
             size="md"
             dot
-            pulse={socketConnected}
           >
             {socketConnected
               ? t.tracking.liveConnected
@@ -305,7 +304,7 @@ export default function OrderTrackingPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-mono text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h1 className="font-mono text-xl font-extrabold text-stone-900 sm:text-2xl">
                 #{order.orderNumber}
               </h1>
               <OrderStatusBadge
@@ -314,18 +313,18 @@ export default function OrderTrackingPage() {
                 size="md"
               />
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
-              <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+              <span className="inline-flex items-center gap-1 font-semibold text-stone-700">
                 <Store className="h-3.5 w-3.5 text-brand-600" />
                 {order.chainName} · {order.branchName}
               </span>
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-slate-400" />
+                <MapPin className="h-3.5 w-3.5 text-stone-400" />
                 {order.addressSnapshot.addressText}
               </span>
               {order.scheduledSlot && (
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3.5 w-3.5 text-slate-400" />
+                  <Clock className="h-3.5 w-3.5 text-stone-400" />
                   {order.scheduledSlot}
                 </span>
               )}
@@ -338,7 +337,7 @@ export default function OrderTrackingPage() {
                 'flex items-center gap-3 rounded-2xl border px-4 py-2.5 transition',
                 showPinProminent
                   ? 'border-brand-600 bg-brand-700 text-white shadow-elevated'
-                  : 'border-surface-border bg-surface-canvas text-slate-900',
+                  : 'border-surface-border bg-surface-canvas text-stone-900',
               )}
             >
               <KeyRound
@@ -351,7 +350,7 @@ export default function OrderTrackingPage() {
                 <span
                   className={cn(
                     'block text-[10px] font-bold uppercase tracking-wider',
-                    showPinProminent ? 'text-brand-100' : 'text-slate-500',
+                    showPinProminent ? 'text-brand-100' : 'text-stone-500',
                   )}
                 >
                   {t.tracking.deliveryPinTitle}
@@ -420,17 +419,17 @@ export default function OrderTrackingPage() {
                     />
                   ) : (
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                      <Sparkles className="h-6 w-6" />
+                      <PenLine className="h-6 w-6" />
                     </div>
                   )}
                   <div className="min-w-0 flex-1 text-xs">
-                    <p className="text-slate-400">
+                    <p className="text-stone-400">
                       {t.tracking.originalRequested}{' '}
                       <span className="line-through">
                         {item.customName || item.nameSnapshot}
                       </span>
                     </p>
-                    <p className="mt-1 text-sm font-bold text-slate-900">
+                    <p className="mt-1 text-sm font-bold text-stone-900">
                       {item.replacementName}
                     </p>
                     {item.replacementPrice !== null && (
@@ -489,12 +488,12 @@ export default function OrderTrackingPage() {
           {order.status === OrderStatus.DELIVERED && (
             <Card
               padding="md"
-              className="border-brand-200 bg-gradient-to-br from-brand-50 to-white"
+              className="border-surface-border bg-surface-muted"
             >
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-stone-900">
                 {t.tracking.ratingTitle}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-stone-500">
                 {t.tracking.ratingSubtitle}
               </p>
 
@@ -508,7 +507,7 @@ export default function OrderTrackingPage() {
                           'h-5 w-5',
                           star <= order.customerRating!
                             ? 'fill-amber-400 text-amber-400'
-                            : 'text-slate-200',
+                            : 'text-stone-200',
                         )}
                       />
                     ))}
@@ -517,7 +516,7 @@ export default function OrderTrackingPage() {
                     </span>
                   </div>
                   {order.customerReview && (
-                    <p className="mt-2 text-sm text-slate-700">
+                    <p className="mt-2 text-sm text-stone-700">
                       “{order.customerReview}”
                     </p>
                   )}
@@ -538,7 +537,7 @@ export default function OrderTrackingPage() {
                             'h-7 w-7',
                             star <= ratingValue
                               ? 'fill-amber-400 text-amber-400'
-                              : 'text-slate-300',
+                              : 'text-stone-300',
                           )}
                         />
                       </button>
@@ -570,7 +569,7 @@ export default function OrderTrackingPage() {
 
           {/* Items Checklist */}
           <Card padding="md">
-            <h2 className="mb-4 text-base font-bold text-slate-900">
+            <h2 className="mb-4 text-base font-bold text-stone-900">
               {t.tracking.itemsTitle} ({order.items.length})
             </h2>
 
@@ -611,9 +610,9 @@ export default function OrderTrackingPage() {
                           className="h-12 w-12 shrink-0"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-white text-slate-400 shadow-sm">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-surface-border bg-white text-stone-400 shadow-sm">
                           {item.customName ? (
-                            <Sparkles className="h-5 w-5 text-accent-500" />
+                            <PenLine className="h-5 w-5 text-accent-500" />
                           ) : (
                             <Package className="h-5 w-5" />
                           )}
@@ -632,8 +631,8 @@ export default function OrderTrackingPage() {
                               className={cn(
                                 'text-sm font-bold',
                                 item.status === OrderItemStatus.NOT_FOUND
-                                  ? 'text-slate-500 line-through'
-                                  : 'text-slate-900',
+                                  ? 'text-stone-500 line-through'
+                                  : 'text-stone-900',
                               )}
                             >
                               {item.customName || item.nameSnapshot}
@@ -644,7 +643,7 @@ export default function OrderTrackingPage() {
                           </Badge>
                         </div>
 
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-600">
                           <span>
                             {t.tracking.requested}{' '}
                             <strong>
@@ -668,7 +667,7 @@ export default function OrderTrackingPage() {
                         </div>
 
                         {item.note && (
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-stone-500">
                             {t.cart.notePrefix} {item.note}
                           </p>
                         )}
@@ -678,7 +677,7 @@ export default function OrderTrackingPage() {
                             <span className="font-semibold text-amber-800">
                               {t.tracking.proposedReplacement}{' '}
                             </span>
-                            <span className="font-bold text-slate-900">
+                            <span className="font-bold text-stone-900">
                               {item.replacementName}
                             </span>
                             {item.replacementPrice !== null && (
@@ -734,7 +733,7 @@ export default function OrderTrackingPage() {
           <Card padding="md">
             <div className="mb-4 flex items-center gap-2.5">
               <Receipt className="h-5 w-5 text-brand-600" />
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-stone-900">
                 {t.tracking.receiptTitle}
               </h2>
             </div>
@@ -754,7 +753,7 @@ export default function OrderTrackingPage() {
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2 text-sm">
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-stone-600">
                   <span>{t.tracking.estimatedItems}</span>
                   <span className="font-semibold">
                     {formatUzs(order.estimatedItemsTotal, locale)}
@@ -768,27 +767,27 @@ export default function OrderTrackingPage() {
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-stone-600">
                   <span>{t.tracking.serviceFee}</span>
                   <span className="font-semibold">
                     {formatUzs(order.serviceFee, locale)}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-stone-600">
                   <span>{t.tracking.deliveryFee}</span>
                   <span className="font-semibold">
                     {formatUzs(order.deliveryFee, locale)}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-surface-border pt-2 text-base font-extrabold text-slate-900">
+                <div className="flex justify-between border-t border-surface-border pt-2 text-base font-extrabold text-stone-900">
                   <span>{t.tracking.totalToPay}</span>
                   <span className="text-brand-700">
                     {formatUzs(order.finalTotal ?? order.estimatedTotal, locale)}
                   </span>
                 </div>
-                <div className="pt-1 text-xs text-slate-500">
+                <div className="pt-1 text-xs text-stone-500">
                   {t.tracking.paymentMethod}:{' '}
-                  <span className="font-semibold text-slate-700">
+                  <span className="font-semibold text-stone-700">
                     {order.paymentMethod === PaymentMethod.CARD_ON_DELIVERY
                       ? t.checkout.cardOnDelivery
                       : t.checkout.cashOnDelivery}
@@ -807,19 +806,19 @@ export default function OrderTrackingPage() {
                       enableLightbox={true}
                       className="h-44 w-full rounded-2xl"
                       fallback={
-                        <div className="flex h-full min-h-[160px] flex-col items-center justify-center rounded-2xl border border-dashed border-surface-border bg-surface-canvas p-4 text-center text-xs text-slate-500">
-                          <Receipt className="mb-2 h-6 w-6 text-slate-300" />
+                        <div className="flex h-full min-h-[160px] flex-col items-center justify-center rounded-2xl border border-dashed border-surface-border bg-surface-canvas p-4 text-center text-xs text-stone-500">
+                          <Receipt className="mb-2 h-6 w-6 text-stone-300" />
                           {t.tracking.noReceiptYet}
                         </div>
                       }
                     />
-                    <p className="text-center text-[11px] font-medium text-slate-500">
+                    <p className="text-center text-[11px] font-medium text-stone-500">
                       {t.tracking.viewReceiptFull}
                     </p>
                   </div>
                 ) : (
-                  <div className="flex h-full min-h-[140px] flex-col items-center justify-center rounded-2xl border border-dashed border-surface-border bg-surface-canvas p-4 text-center text-xs text-slate-500">
-                    <Receipt className="mb-2 h-6 w-6 text-slate-300" />
+                  <div className="flex h-full min-h-[140px] flex-col items-center justify-center rounded-2xl border border-dashed border-surface-border bg-surface-canvas p-4 text-center text-xs text-stone-500">
+                    <Receipt className="mb-2 h-6 w-6 text-stone-300" />
                     {t.tracking.noReceiptYet}
                   </div>
                 )}
@@ -832,7 +831,7 @@ export default function OrderTrackingPage() {
         <div className="space-y-6 lg:col-span-5">
           {/* Shopper Info Card */}
           <Card padding="md">
-            <h2 className="mb-3 text-base font-bold text-slate-900">
+            <h2 className="mb-3 text-base font-bold text-stone-900">
               {t.tracking.shopperTitle}
             </h2>
 
@@ -843,10 +842,10 @@ export default function OrderTrackingPage() {
                     <User className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-stone-900">
                       {order.shopper.fullName || 'BozorlikGo Shopper'}
                     </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-stone-600">
                       {typeof order.shopper.ratingAvg === 'number' && (
                         <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
                           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />

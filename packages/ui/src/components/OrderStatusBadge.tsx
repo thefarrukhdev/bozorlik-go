@@ -34,7 +34,6 @@ export function OrderStatusBadge({
       variant={meta.badgeVariant}
       size={size}
       dot={active}
-      pulse={active}
       className={className}
     >
       {locale === 'ru' ? meta.ru : meta.uz}

@@ -210,7 +210,7 @@ export default function OrderWorkspacePage() {
         <div className="flex items-center justify-between gap-2">
           <Link
             href="/active"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-surface-border bg-white px-3 text-xs font-bold text-slate-700 shadow-card transition hover:bg-surface-muted"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-surface-border bg-white px-3 text-xs font-bold text-stone-700 shadow-card transition hover:bg-surface-muted"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{t('back')}</span>
@@ -221,7 +221,7 @@ export default function OrderWorkspacePage() {
         {/* Order Timeline Card */}
         <Card padding="sm" className="space-y-2.5 rounded-2xl">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-xs font-extrabold text-slate-800">
+            <span className="truncate text-xs font-extrabold text-stone-800">
               {statusTitle}
             </span>
             <Badge variant="brand" size="sm" className="tabular-nums">
@@ -243,7 +243,7 @@ export default function OrderWorkspacePage() {
               'flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer',
               activeTab === 'workflow'
                 ? 'bg-brand-700 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-surface-muted',
+                : 'text-stone-600 hover:bg-surface-muted',
             )}
           >
             <Package className="h-4 w-4" />
@@ -260,7 +260,7 @@ export default function OrderWorkspacePage() {
               'flex h-10 items-center justify-center gap-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer',
               activeTab === 'chat'
                 ? 'bg-brand-900 text-white shadow-sm'
-                : 'text-slate-600 hover:bg-surface-muted',
+                : 'text-stone-600 hover:bg-surface-muted',
             )}
           >
             <MessageCircle className="h-4 w-4" />
@@ -273,7 +273,7 @@ export default function OrderWorkspacePage() {
                     ? 'bg-accent-500 text-white'
                     : activeTab === 'chat'
                       ? 'bg-white/20 text-white'
-                      : 'bg-surface-muted text-slate-700',
+                      : 'bg-surface-muted text-stone-700',
                 )}
               >
                 {unreadChat > 0 ? `+${unreadChat}` : messages.length}
@@ -303,18 +303,18 @@ export default function OrderWorkspacePage() {
                       <Store className="h-6 w-6" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="inline-block rounded-lg bg-slate-900 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                      <span className="inline-block rounded-lg bg-stone-900 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
                         {branch.chain?.name ?? order.chainName}
                       </span>
-                      <h2 className="mt-1 text-base font-extrabold text-slate-900">
+                      <h2 className="mt-1 text-base font-extrabold text-stone-900">
                         {branch.name}
                       </h2>
-                      <p className="mt-1 flex items-start gap-1.5 text-xs text-slate-600">
+                      <p className="mt-1 flex items-start gap-1.5 text-xs text-stone-600">
                         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-700" />
                         <span>{branch.addressText}</span>
                       </p>
-                      <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <Clock className="h-3.5 w-3.5 text-slate-400" />
+                      <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-stone-500">
+                        <Clock className="h-3.5 w-3.5 text-stone-400" />
                         <span>
                           {t('workingHours')}: {branch.workingHours}
                         </span>
@@ -328,11 +328,11 @@ export default function OrderWorkspacePage() {
                       href={buildYandexMapsUrl(branch.lat, branch.lng)}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-amber-300 bg-amber-50 text-xs font-extrabold text-slate-900 transition hover:bg-amber-100 active:scale-95"
+                      className="flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-amber-300 bg-amber-50 text-xs font-extrabold text-stone-900 transition hover:bg-amber-100 active:scale-95"
                     >
                       <Navigation className="h-4 w-4 text-rose-600" />
                       <span>{t('openInYandex')}</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                      <ExternalLink className="h-3.5 w-3.5 text-stone-500" />
                     </a>
                     <a
                       href={buildGoogleMapsUrl(branch.lat, branch.lng)}
@@ -351,13 +351,13 @@ export default function OrderWorkspacePage() {
                 <Card padding="md" className="rounded-3xl">
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <div className="rounded-2xl border border-surface-border bg-surface-canvas p-3">
-                      <p className="font-medium text-slate-500">
+                      <p className="font-medium text-stone-500">
                         {t('estItemsSubtotal')}
                       </p>
-                      <p className="mt-0.5 text-base font-extrabold text-slate-900 tabular-nums">
+                      <p className="mt-0.5 text-base font-extrabold text-stone-900 tabular-nums">
                         {formatUzs(order.estimatedItemsTotal, locale)}
                       </p>
-                      <p className="mt-1 text-slate-500">
+                      <p className="mt-1 text-stone-500">
                         {order.items.length} {t('itemsUnitShort')}
                       </p>
                     </div>
@@ -375,7 +375,7 @@ export default function OrderWorkspacePage() {
                     </div>
                   </div>
 
-                  <div className="mt-3 rounded-2xl border border-surface-border bg-surface-canvas px-3.5 py-2.5 text-xs text-slate-700">
+                  <div className="mt-3 rounded-2xl border border-surface-border bg-surface-canvas px-3.5 py-2.5 text-xs text-stone-700">
                     <span className="font-bold">{t('customerPolicyLabel')}: </span>
                     <span>
                       {substitutionPolicyLabel(order.substitutionPolicy)}
@@ -453,15 +453,15 @@ export default function OrderWorkspacePage() {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-50 text-brand-700 ring-1 ring-brand-200">
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
-                <h2 className="mt-4 text-xl font-black text-slate-900">
+                <h2 className="mt-4 text-xl font-black text-stone-900">
                   {t('deliveredSuccessTitle')}
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-stone-500">
                   {t('deliveredSuccessSub')}
                 </p>
 
                 <div className="mt-5 rounded-2xl border border-brand-200 bg-brand-700 p-4 text-white">
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-200">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-300">
                     {t('yourEarning')}
                   </p>
                   <p className="mt-0.5 text-2xl font-black tabular-nums">
@@ -471,7 +471,7 @@ export default function OrderWorkspacePage() {
 
                 {order.receiptImageUrl && (
                   <div className="mt-4 space-y-1.5 text-left">
-                    <p className="text-xs font-bold text-slate-600">
+                    <p className="text-xs font-bold text-stone-600">
                       {t('receiptPhotoLabel')}
                     </p>
                     <ProtectedImage
@@ -486,12 +486,12 @@ export default function OrderWorkspacePage() {
 
                 {order.customerRating !== null && (
                   <div className="mt-4 rounded-2xl border border-surface-border bg-surface-canvas p-3.5 text-left">
-                    <div className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+                    <div className="flex items-center gap-1.5 text-sm font-extrabold text-stone-900">
                       <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
                       <span>{order.customerRating} / 5</span>
                     </div>
                     {order.customerReview && (
-                      <p className="mt-1 text-xs text-slate-600">
+                      <p className="mt-1 text-xs text-stone-600">
                         “{order.customerReview}”
                       </p>
                     )}
@@ -521,13 +521,13 @@ export default function OrderWorkspacePage() {
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
                   <XCircle className="h-8 w-8" />
                 </div>
-                <h2 className="mt-3 text-lg font-extrabold text-slate-900">
+                <h2 className="mt-3 text-lg font-extrabold text-stone-900">
                   {order.status === OrderStatus.CANCELLED
                     ? t('cancelledTitle')
                     : t('disputedTitle')}
                 </h2>
                 {order.cancelReason && (
-                  <p className="mt-1.5 text-xs text-slate-600">
+                  <p className="mt-1.5 text-xs text-stone-600">
                     {order.cancelReason}
                   </p>
                 )}

@@ -40,7 +40,7 @@ import { useI18n } from '@/lib/i18n';
 import { OrderInspector } from '@/components/order-inspector';
 
 const STATUS_BAR_COLORS: Record<OrderStatus, string> = {
-  CREATED: 'bg-slate-400',
+  CREATED: 'bg-stone-400',
   SEARCHING_SHOPPER: 'bg-amber-500',
   ASSIGNED: 'bg-sky-500',
   AT_STORE: 'bg-indigo-500',
@@ -82,10 +82,10 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+          <h1 className="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
             {t('dashTitle')}
           </h1>
-          <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">{t('dashSubtitle')}</p>
+          <p className="mt-0.5 text-xs text-stone-500 sm:text-sm">{t('dashSubtitle')}</p>
         </div>
 
         <Button
@@ -123,7 +123,7 @@ export default function DashboardPage() {
                 <h2 className="text-sm font-bold text-rose-950">
                   {t('staleAlertTitle')}
                 </h2>
-                <Badge variant="danger" dot pulse>
+                <Badge variant="danger" dot>
                   {stats.staleUnassignedOrders}
                 </Badge>
               </div>
@@ -162,21 +162,21 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             <Card padding="md" className="flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-stone-500">
                   {t('kpiOrdersToday')}
                 </span>
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                   <ShoppingBag className="h-4 w-4" />
                 </div>
               </div>
-              <div className="text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              <div className="text-2xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                 {stats.ordersToday}
               </div>
             </Card>
 
             <Card padding="md" className="flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-stone-500">
                   {t('kpiActiveOrders')}
                 </span>
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
@@ -184,11 +184,11 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+                <span className="text-2xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                   {stats.activeOrders}
                 </span>
                 {stats.activeOrders > 0 ? (
-                  <Badge variant="info" dot pulse>
+                  <Badge variant="info" dot>
                     {t('filterActive')}
                   </Badge>
                 ) : null}
@@ -210,7 +210,7 @@ export default function DashboardPage() {
                     className={`text-xs font-semibold ${
                       stats.staleUnassignedOrders > 0
                         ? 'text-rose-800'
-                        : 'text-slate-500'
+                        : 'text-stone-500'
                     }`}
                   >
                     {t('kpiStaleOrders')}
@@ -219,7 +219,7 @@ export default function DashboardPage() {
                     className={`flex h-8 w-8 items-center justify-center rounded-xl ${
                       stats.staleUnassignedOrders > 0
                         ? 'bg-rose-600 text-white'
-                        : 'bg-surface-muted text-slate-500'
+                        : 'bg-surface-muted text-stone-500'
                     }`}
                   >
                     <Clock className="h-4 w-4" />
@@ -230,13 +230,13 @@ export default function DashboardPage() {
                     className={`text-2xl font-extrabold tracking-tight tabular-nums ${
                       stats.staleUnassignedOrders > 0
                         ? 'text-rose-700'
-                        : 'text-slate-900'
+                        : 'text-stone-900'
                     }`}
                   >
                     {stats.staleUnassignedOrders}
                   </span>
                   {stats.staleUnassignedOrders > 0 ? (
-                    <Badge variant="danger" dot pulse>
+                    <Badge variant="danger" dot>
                       {t('staleBadge')}
                     </Badge>
                   ) : (
@@ -248,35 +248,35 @@ export default function DashboardPage() {
 
             <Card padding="md" className="flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-stone-500">
                   {t('kpiGmvToday')}
                 </span>
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                   <DollarSign className="h-4 w-4" />
                 </div>
               </div>
-              <div className="text-xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              <div className="text-xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                 {formatUzs(stats.gmvToday, locale)}
               </div>
             </Card>
 
             <Card padding="md" className="flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-stone-500">
                   {t('kpiCommissionToday')}
                 </span>
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
                   <Percent className="h-4 w-4" />
                 </div>
               </div>
-              <div className="text-xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              <div className="text-xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                 {formatUzs(stats.commissionToday, locale)}
               </div>
             </Card>
 
             <Card padding="md" className="flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-semibold text-stone-500">
                   {t('kpiOnlineShoppers')}
                 </span>
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
@@ -284,10 +284,10 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+                <span className="text-2xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                   {stats.onlineShoppers}
                 </span>
-                <Badge variant="success" dot pulse={stats.onlineShoppers > 0}>
+                <Badge variant="success" dot>
                   {t('onlineTag')}
                 </Badge>
               </div>
@@ -304,14 +304,14 @@ export default function DashboardPage() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-600">
+                  <span className="text-xs font-semibold text-stone-600">
                     {t('kpiPendingShoppers')}
                   </span>
                   <div
                     className={`flex h-8 w-8 items-center justify-center rounded-xl ${
                       stats.pendingShoppers > 0
                         ? 'bg-amber-100 text-amber-700'
-                        : 'bg-surface-muted text-slate-500'
+                        : 'bg-surface-muted text-stone-500'
                     }`}
                   >
                     <Users className="h-4 w-4" />
@@ -319,11 +319,11 @@ export default function DashboardPage() {
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+                    <span className="text-2xl font-extrabold tracking-tight text-stone-900 tabular-nums">
                       {stats.pendingShoppers}
                     </span>
                     {stats.pendingShoppers > 0 ? (
-                      <Badge variant="warning" dot pulse>
+                      <Badge variant="warning" dot>
                         PENDING
                       </Badge>
                     ) : null}
@@ -340,7 +340,7 @@ export default function DashboardPage() {
           {/* Orders by Status Breakdown */}
           <Card>
             <CardHeader className="py-3.5">
-              <CardTitle className="text-sm font-bold text-slate-900">
+              <CardTitle className="text-sm font-bold text-stone-900">
                 {t('ordersByStatusTitle')}
               </CardTitle>
               <Badge variant="neutral" className="font-mono tabular-nums">
@@ -385,12 +385,12 @@ export default function DashboardPage() {
                           <span
                             className={`h-2 w-2 shrink-0 rounded-full ${STATUS_BAR_COLORS[status]}`}
                           />
-                          <span className="truncate text-[11px] font-semibold text-slate-600">
+                          <span className="truncate text-[11px] font-semibold text-stone-600">
                             {ORDER_STATUS_LABELS[status][locale]}
                           </span>
                         </div>
                       </div>
-                      <span className="text-sm font-extrabold text-slate-900 tabular-nums">
+                      <span className="text-sm font-extrabold text-stone-900 tabular-nums">
                         {count}
                       </span>
                     </Link>
@@ -405,7 +405,7 @@ export default function DashboardPage() {
       {/* Recent Orders Quick Table */}
       <Card className="overflow-hidden">
         <CardHeader className="py-3.5">
-          <CardTitle className="text-sm font-bold text-slate-900">
+          <CardTitle className="text-sm font-bold text-stone-900">
             {t('recentOrdersTitle')}
           </CardTitle>
           <Link
@@ -431,7 +431,7 @@ export default function DashboardPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-surface-border bg-surface-canvas text-slate-500">
+              <thead className="border-b border-surface-border bg-surface-canvas text-stone-500">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">{t('orderNumber')}</th>
                   <th className="px-3 py-2.5 font-semibold">{t('branchCol')}</th>
@@ -456,24 +456,24 @@ export default function DashboardPage() {
                           : 'hover:bg-surface-canvas/70'
                       }`}
                     >
-                      <td className="px-4 py-3 font-mono font-bold text-slate-900">
+                      <td className="px-4 py-3 font-mono font-bold text-stone-900">
                         #{order.orderNumber}
                       </td>
                       <td className="px-3 py-3">
-                        <div className="font-semibold text-slate-800">
+                        <div className="font-semibold text-stone-800">
                           {order.chainName} — {order.branchName}
                         </div>
-                        <div className="max-w-[260px] truncate text-[11px] text-slate-500">
+                        <div className="max-w-[260px] truncate text-[11px] text-stone-500">
                           {order.addressText}
                         </div>
                       </td>
                       <td className="px-3 py-3">
                         <OrderStatusBadge status={order.status} locale={locale} />
                       </td>
-                      <td className="px-3 py-3 font-bold text-slate-900 tabular-nums">
+                      <td className="px-3 py-3 font-bold text-stone-900 tabular-nums">
                         {formatUzs(order.finalTotal ?? order.estimatedTotal, locale)}
                       </td>
-                      <td className="px-3 py-3 text-slate-500 tabular-nums">
+                      <td className="px-3 py-3 text-stone-500 tabular-nums">
                         {formatShortTime(order.createdAt)}
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -494,13 +494,13 @@ export default function DashboardPage() {
       {inspectOrderId ? (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-stone-950/50"
             onClick={() => setInspectOrderId(null)}
           />
           <div className="relative z-10 h-full w-full max-w-4xl overflow-y-auto border-l border-surface-border bg-surface-canvas shadow-2xl">
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-surface-border bg-white/95 px-5 py-3 backdrop-blur-md">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-surface-border bg-surface-canvas px-5 py-3">
               <div className="flex items-center gap-3">
-                <h2 className="text-sm font-bold text-slate-900">
+                <h2 className="text-sm font-bold text-stone-900">
                   {t('inspectOrder')}
                 </h2>
                 <Link

@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Cormorant_Garamond, JetBrains_Mono, Onest } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/Providers';
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin', 'cyrillic-ext'],
-  weight: ['400', '500', '600', '700', '800'],
+const onest = Onest({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin', 'cyrillic'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
   display: 'swap',
 });
 
@@ -29,7 +43,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#0F5132',
+  themeColor: '#0B0C0F',
 };
 
 export default function RootLayout({
@@ -38,9 +52,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uz">
+    <html lang="uz" className={`${onest.variable} ${jetbrainsMono.variable} ${cormorant.variable}`}>
       <body
-        className={`${plusJakarta.className} min-h-screen bg-surface-canvas text-slate-900 antialiased`}
+        className="min-h-screen bg-surface-canvas font-sans text-brand-700 antialiased"
       >
         <Providers>{children}</Providers>
       </body>

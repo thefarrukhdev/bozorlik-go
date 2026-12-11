@@ -86,9 +86,9 @@ export default function EarningsPage() {
     <AppShell title={t('earningsTitle')}>
       <div className="space-y-4">
         {/* Hero Balance Card */}
-        <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 p-5 text-white shadow-elevated">
+        <div className="overflow-hidden rounded-3xl bg-brand-700 p-5 text-white shadow-elevated">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-300">
               <Wallet className="h-4 w-4" />
               {t('currentBalance')}
             </span>
@@ -105,16 +105,16 @@ export default function EarningsPage() {
 
           <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/15 pt-4">
             <div>
-              <p className="text-[11px] font-medium text-emerald-100/80">
+              <p className="text-[11px] font-medium text-stone-300">
                 {t('todayEarnings')}
               </p>
-              <p className="mt-0.5 text-sm font-extrabold text-emerald-300 tabular-nums">
+              <p className="mt-0.5 text-sm font-extrabold text-stone-300 tabular-nums">
                 {formatUzs(earnings?.todayEarnings ?? 0, locale)}
               </p>
             </div>
 
             <div>
-              <p className="text-[11px] font-medium text-emerald-100/80">
+              <p className="text-[11px] font-medium text-stone-300">
                 {t('totalEarnings')}
               </p>
               <p className="mt-0.5 text-sm font-extrabold text-white tabular-nums">
@@ -123,11 +123,11 @@ export default function EarningsPage() {
             </div>
 
             <div>
-              <p className="text-[11px] font-medium text-emerald-100/80">
+              <p className="text-[11px] font-medium text-stone-300">
                 {t('completedOrders')}
               </p>
               <p className="mt-0.5 flex items-center gap-1 text-sm font-extrabold text-white tabular-nums">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
+                <CheckCircle2 className="h-3.5 w-3.5 text-stone-300" />
                 {earnings?.completedOrdersCount ??
                   profile?.completedOrdersCount ??
                   0}
@@ -139,7 +139,7 @@ export default function EarningsPage() {
         {/* Ledger Section Header & Filters */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-stone-700">
               {t('ledgerHistoryTitle')}
             </h2>
             <Badge variant="neutral" size="sm" className="tabular-nums">
@@ -158,7 +158,7 @@ export default function EarningsPage() {
                   'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-bold transition cursor-pointer',
                   filter === chip.value
                     ? 'border-brand-700 bg-brand-700 text-white shadow-sm'
-                    : 'border-surface-border bg-white text-slate-600 hover:bg-surface-muted',
+                    : 'border-surface-border bg-white text-stone-600 hover:bg-surface-muted',
                 )}
               >
                 {chip.label}
@@ -205,7 +205,7 @@ export default function EarningsPage() {
                             ? 'bg-amber-50 text-amber-700'
                             : tx.type === LedgerEntryType.PAYOUT
                               ? 'bg-sky-50 text-sky-600'
-                              : 'bg-surface-muted text-slate-600',
+                              : 'bg-surface-muted text-stone-600',
                       )}
                     >
                       {tx.type === LedgerEntryType.SHOPPER_EARNING ? (
@@ -220,13 +220,13 @@ export default function EarningsPage() {
                     </div>
 
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-slate-900">
+                      <p className="truncate text-sm font-bold text-stone-900">
                         {ledgerTypeLabel(tx.type)}
                       </p>
-                      <p className="truncate text-xs text-slate-500">
+                      <p className="truncate text-xs text-stone-500">
                         {tx.description}
                       </p>
-                      <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-400">
+                      <div className="mt-0.5 flex items-center gap-2 text-[11px] text-stone-400">
                         <span>{formatDateTime(tx.createdAt, locale)}</span>
                         {tx.orderId && (
                           <Link

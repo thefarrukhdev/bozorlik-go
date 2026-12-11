@@ -6,8 +6,8 @@
   html,
   body {
     height: 100%;
-    background-color: #FAF9F6;
-    color: #0f172a;
+    background-color: #F6F5F1;
+    color: #0B0C0F;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -28,10 +28,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
-  border-radius: 9999px;
+  background: #CFCCC0;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #9A978B;
 }

@@ -225,6 +225,8 @@ export type OrderWithSummaryRelations = Order & {
   branch: StoreBranch & { chain: StoreChain };
   _count?: { items?: number };
   items?: Array<{ id: string }>;
+  /** Present only when the query selects it (e.g. the admin dispatch list). */
+  shopper?: Pick<User, 'fullName' | 'phone'> | null;
 };
 
 export function toOrderSummaryDto(
@@ -239,6 +241,9 @@ export function toOrderSummaryDto(
     status: order.status,
     customerId: order.customerId,
     shopperId: order.shopperId,
+    shopperName: order.shopper
+      ? (order.shopper.fullName ?? order.shopper.phone)
+      : null,
     storeBranchId: order.storeBranchId,
     branchName: order.branch.name,
     chainName: order.branch.chain.name,

@@ -71,7 +71,7 @@ export default function LoginPage() {
         ]}
       />
 
-      <p className="mt-6 text-center text-xs font-medium text-slate-400">
+      <p className="mt-6 text-center text-xs font-medium text-stone-400">
         BozorlikGo Personal Shopper • Tashkent PWA
       </p>
     </main>

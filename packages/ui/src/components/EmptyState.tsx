@@ -28,9 +28,9 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <h3 className="text-sm font-bold text-slate-900 sm:text-base">{title}</h3>
+      <h3 className="text-sm font-bold text-stone-900 sm:text-base">{title}</h3>
       {description ? (
-        <p className="mt-1 max-w-sm text-xs text-slate-500 sm:text-sm">
+        <p className="mt-1 max-w-sm text-xs text-stone-500 sm:text-sm">
           {description}
         </p>
       ) : null}
